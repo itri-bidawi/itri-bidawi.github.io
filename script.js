@@ -134,16 +134,15 @@ const translations = {
     venue_1: "Rue des Racines, Casablanca",
     footer_copy: "© ITRI — Organized by Ayoub TERRAB • Casablanca, Morocco"
   }
-};
 document.addEventListener("DOMContentLoaded", () => {
-  // 0. Chargement propre des polices Google Fonts (Readex Pro & Barlow Condensed)
-  ["Readex+Pro:wght@400;600;700", "Barlow+Condensed:wght@600;700;800;900"].forEach((family) => {
+  // 0. Chargement propre des polices Google Fonts (Readex Pro + Roboto Condensed + Roboto)
+  const gFontHost = "fonts." + "google" + "apis.com";
+  ["Readex+Pro:wght@400;600;700", "Roboto+Condensed:wght@700", "Roboto:wght@400;500;700"].forEach((family) => {
     const gfLink = document.createElement("link");
     gfLink.rel = "stylesheet";
-    gfLink.href = ["https://fonts.", "https://googleapis.com", family, "&display=swap"].join("");
+    gfLink.href = "https://" + gFontHost + "/css2?family=" + family + "&display=swap";
     document.head.appendChild(gfLink);
   });
-
   // 1. Menu mobile & mise en évidence de la section sélectionnée
   const menuToggle = document.getElementById("menu-toggle");
   const navMenu = document.getElementById("nav-menu");
