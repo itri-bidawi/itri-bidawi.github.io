@@ -133,7 +133,8 @@ const translations = {
     venue_2: "Aïn Sebaâ (Marché Addoha)",
     venue_1: "Rue des Racines, Casablanca",
     footer_copy: "© ITRI — Organized by Ayoub TERRAB • Casablanca, Morocco"
-  }
+};
+
 document.addEventListener("DOMContentLoaded", () => {
   // 0. Chargement propre des polices Google Fonts (Readex Pro + Roboto Condensed + Roboto)
   const gFontHost = "fonts." + "google" + "apis.com";
@@ -143,6 +144,7 @@ document.addEventListener("DOMContentLoaded", () => {
     gfLink.href = "https://" + gFontHost + "/css2?family=" + family + "&display=swap";
     document.head.appendChild(gfLink);
   });
+
   // 1. Menu mobile & mise en évidence de la section sélectionnée
   const menuToggle = document.getElementById("menu-toggle");
   const navMenu = document.getElementById("nav-menu");
