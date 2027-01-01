@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>إتري • ITRI — الموقع الرسمي</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -11,98 +12,166 @@
 </head>
 <body>
 
-  <!-- 1. NAVBAR ÉPURÉE FAÇON KOWLOON + EMBLÈME FAÇON BP -->
+  <!-- 1. NAVBAR FINE FAÇON KOWLOON + SÉLECTEUR TRILINGUE -->
   <nav class="navbar">
     <div class="nav-container">
       <a href="#" class="nav-brand">
         <img src="logo.svg" alt="ITRI" class="nav-emblem">
         <span class="nav-title">إتري <span class="nav-dot">•</span> ITRI</span>
       </a>
+
       <div class="nav-links">
-        <a href="#about">حول إتري</a>
-        <a href="#last-event">آخر نسخة</a>
-        <a href="#next-event">القادم</a>
-        <a href="#history">السجل</a>
-        <a href="https://discord.gg" target="_blank" class="nav-cta">تواصل معنا</a>
+        <a href="#about" data-i18n="nav_about">حول إتري</a>
+        <a href="#last-event" data-i18n="nav_last">آخر نسخة</a>
+        <a href="#next-event" data-i18n="nav_next">القادم</a>
+        <a href="#history" data-i18n="nav_history">السجل</a>
+      </div>
+
+      <div class="nav-actions">
+        <div class="lang-switcher" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="ar">AR</button>
+          <button class="lang-btn" data-lang="fr">FR</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <a href="https://discord.gg" target="_blank" class="nav-cta" data-i18n="nav_contact">تواصل معنا</a>
       </div>
     </div>
   </nav>
 
-  <!-- 2. CARROUSEL HORIZONTAL EN HAUT + GRAND TITRE CENTRÉ (STYLE KOWLOON) -->
+  <!-- 2. PROMOTION CHAÎNE YOUTUBE + CARROUSEL DES 13 MATCHS -->
   <header class="hero-kowloon tsh-anim-main">
-    <div class="carousel-wrapper">
-      <button class="carousel-arrow prev" id="carousel-prev" aria-label="السابق">›</button>
-      <div class="carousel-track" id="carousel-track">
-        <div class="carousel-slide">
-          <img src="placeholder.png" alt="إتري • ITRI #2 — عين السبع">
-        </div>
-        <div class="carousel-slide">
-          <img src="placeholder.png" alt="إتري • ITRI #1 — شارع الجذور">
-        </div>
-        <div class="carousel-slide">
-          <img src="placeholder.png" alt="إتري • ITRI — الدار البيضاء">
-        </div>
-      </div>
-      <button class="carousel-arrow next" id="carousel-next" aria-label="التالي">‹</button>
+    
+    <div class="yt-promo-header">
+      <a href="https://youtube.com" target="_blank" class="yt-promo-badge">
+        <img src="yt_icon_red_digital.png" alt="YouTube" class="yt-icon">
+        <span data-i18n="yt_channel">قناة إتري على يوتيوب</span>
+      </a>
+      <h1 data-i18n="yt_headline">تسجيلات المباريات متوفرة الآن</h1>
+      <p data-i18n="yt_sub">شاهد جميع مواجهات بطولات إتري بجودة عالية على قناتنا الرسمية</p>
     </div>
 
-    <div class="hero-slogan">
-      <h1>أحدث إتري هو أفضل إتري</h1>
-      <p>سلسلة بطولات وتجمعات ألعاب الفيديو التنافسية (LAN) بمدينة الدار البيضاء، المغرب</p>
+    <div class="carousel-wrapper">
+      <button class="carousel-arrow prev" id="carousel-prev" aria-label="Previous">›</button>
+      <div class="carousel-track" id="carousel-track">
+
+        <!-- ITRI #2 -->
+        <a href="https://youtu.be/IL487_Il6yU?si=-rtRYq68g4WiBAkd" target="_blank" class="carousel-slide">
+          <img src="thumbnails_yt/itri-2_m12_vs_po_GF.jpg" alt="ITRI #2 Grand Final — m12 vs Po">
+        </a>
+
+        <a href="https://youtu.be/1exjjpdYC10?si=04A4sSFXatpdvaLT" target="_blank" class="carousel-slide">
+          <img src="thumbnails_yt/itri-2_frt_vs_po_LF.jpg" alt="ITRI #2 Losers Final — Frite vs Po">
+        </a>
+
+        <a href="https://youtu.be/O9cyctdD_Yc?si=IHDSIajp3z6tZrp9" target="_blank" class="carousel-slide">
+          <img src="thumbnails_yt/itri-2_m12_vs_frt_WF.jpg" alt="ITRI #2 Winners Final — m12 vs Frite">
+        </a>
+
+        <a href="https://youtu.be/uR36w-eXYCs?si=3yViZrJeqW_NMyHl" target="_blank" class="carousel-slide">
+          <img src="thumbnails_yt/itri-2_frt_vs_po_WS.jpg" alt="ITRI #2 Winners Semi-Final — Frite vs Po">
+        </a>
+
+        <!-- ITRI #1 -->
+        <a href="https://youtu.be/p5d_4zopEkc?si=JLAGdA8iRAJ-dxye" target="_blank" class="carousel-slide">
+          <img src="thumbnails_yt/itri-1_m12_vs_ys_GF.jpg" alt="ITRI #1 Grand Final — m12 vs Youss">
+        </a>
+
+        <a href="https://youtu.be/TwugOFlU4eM?si=BssVAW44MpSY8nMl" target="_blank" class="carousel-slide">
+          <img src="thumbnails_yt/itri-1_ys_vs_frt_LF.jpg" alt="ITRI #1 Losers Final — Youss vs Frite">
+        </a>
+
+        <a href="https://youtu.be/FeRhJC_oWt4?si=ZzYKHor_3GW7Tc7l" target="_blank" class="carousel-slide">
+          <img src="thumbnails_yt/itri-1_po_vs_frt_LS.jpg" alt="ITRI #1 Losers Semi-Final — Po vs Frite">
+        </a>
+
+        <a href="https://youtu.be/X63lA6ddLmk?si=y5uhEX7DK7Q73Rc5" target="_blank" class="carousel-slide">
+          <img src="thumbnails_yt/itri-1_ys_vs_frt_WS.jpg" alt="ITRI #1 Winners Semi-Final — Youss vs Frite">
+        </a>
+
+        <a href="https://youtu.be/eiH4HscUhsE?si=_LEOLsNpknai8X4m" target="_blank" class="carousel-slide">
+          <img src="thumbnails_yt/itri-1_frt_vs_lay_WQ.jpg" alt="ITRI #1 Winners Quarter-Final — Frite vs Lay">
+        </a>
+
+        <a href="https://youtu.be/aYIiOzUNuAU?si=uALO46LqEwKEpxDH" target="_blank" class="carousel-slide">
+          <img src="thumbnails_yt/itri-1_po_vs_riho_WQ.jpg" alt="ITRI #1 Winners Quarter-Final — Po vs Riho">
+        </a>
+
+        <a href="https://youtu.be/OliveslXjNs?si=XQQgl5sfzM7PFRrq" target="_blank" class="carousel-slide">
+          <img src="thumbnails_yt/itri-1_frt_vs_tng_LQ.jpg" alt="ITRI #1 Losers Quarter-Final — Frite vs Tng">
+        </a>
+
+        <a href="https://youtu.be/B7LdWz4uy00?si=57IzQB9oJ0h8-r86" target="_blank" class="carousel-slide">
+          <img src="thumbnails_yt/itri-1 tng vs riho LR.jpg" alt="ITRI #1 Losers Round — Tng vs Riho">
+        </a>
+
+        <a href="https://youtu.be/_yZ8LZFT1pE?si=einifG2zVi4LMnqa" target="_blank" class="carousel-slide">
+          <img src="thumbnails_yt/itri-1_po_vs_ys_EXH.jpg" alt="ITRI #1 Exhibition — Po vs Youss">
+        </a>
+
+      </div>
+      <button class="carousel-arrow next" id="carousel-next" aria-label="Next">‹</button>
     </div>
+
+    <div class="yt-promo-cta">
+      <a href="https://youtube.com" target="_blank" class="btn-pill-black">
+        <img src="yt_icon_red_digital.png" alt="YouTube" class="btn-yt-icon">
+        <span data-i18n="yt_cta">زيارة القناة الرسمية على يوتيوب</span>
+      </a>
+    </div>
+
   </header>
 
-  <!-- 3. CONTENEUR CENTRAL MONO-COLONNE ÉPURÉ (STYLE KOWLOON) -->
+  <!-- 3. CONTENEUR CENTRAL MONO-COLONNE -->
   <main class="kowloon-container">
 
-    <!-- SECTION : À PROPOS -->
+    <!-- À PROPOS -->
     <section class="k-section" id="about">
-      <h2 class="k-section-title">ما هو إتري (ITRI)؟</h2>
+      <h2 class="k-section-title" data-i18n="about_title">ما هو إتري؟</h2>
       <div class="k-card">
-        <p>
-          <strong>إتري (ITRI)</strong> هو مشروع شخصي لتنظيم بطولات وتجمعات ألعاب الفيديو التنافسية (Offline / LAN) بمدينة الدار البيضاء، من تأسيس وإدارة <strong>أيوب تراب (TERRAB Ayoub)</strong>.
+        <p data-i18n="about_p1">
+          <strong>إتري (ITRI)</strong> هو مشروع شخصي لتنظيم بطولات وتجمعات ألعاب الفيديو التنافسية بمدينة الدار البيضاء، من تأسيس وإدارة <strong>أيوب تراب</strong>.
         </p>
-        <p>
-          ننظم حالياً سلسلة بطولات <strong>Super Smash Bros. Ultimate</strong> بنظام الإقصاء المزدوج (Double Elimination) ومفتوحة للجميع.
+        <p data-i18n="about_p2">
+          ننظم حالياً سلسلة بطولات <strong>Super Smash Bros. Ultimate</strong> بنظام الإقصاء المزدوج ومفتوحة للجميع.
         </p>
       </div>
     </section>
 
-    <!-- SECTION : DERNIÈRE ÉDITION (GRANDE CARTE AVEC IMAGE) -->
+    <!-- DERNIÈRE ÉDITION -->
     <section class="k-section" id="last-event">
-      <h2 class="k-section-title">آخر نسخة (Last Event)</h2>
+      <h2 class="k-section-title" data-i18n="last_title">آخر نسخة</h2>
       <div class="k-card">
         <div class="k-event-head">
           <h3>إتري • ITRI #2</h3>
-          <p class="k-meta">
-            <span dir="ltr">2026-12-27</span> • عين السبع، الدار البيضاء (Marché Addoha) • البطل: <strong>m12</strong> • الوصيف: <strong>Po</strong>
+          <p class="k-meta" data-i18n="last_meta">
+            <span dir="ltr">2026-12-27</span> • عين السبع، الدار البيضاء • البطل: <strong>m12</strong> • الوصيف: <strong>Po</strong>
           </p>
         </div>
         <div class="k-featured-media">
-          <img src="placeholder.png" alt="إتري • ITRI #2">
+          <img src="itri-2-banner.png" alt="إتري • ITRI #2">
         </div>
         <div class="k-card-footer">
-          <a href="https://youtube.com" target="_blank" class="btn-pill-blue">مشاهدة المباريات (YouTube VODs)</a>
+          <a href="https://youtube.com" target="_blank" class="btn-pill-blue" data-i18n="last_btn">مشاهدة المباريات على يوتيوب</a>
         </div>
       </div>
     </section>
 
-    <!-- SECTION : PROCHAINE ÉDITION (CARTE HORIZONTALE AVEC VIGNETTE) -->
+    <!-- PROCHAINE ÉDITION -->
     <section class="k-section" id="next-event">
-      <h2 class="k-section-title">النسخة القادمة (Next Event)</h2>
+      <h2 class="k-section-title" data-i18n="next_title">النسخة القادمة</h2>
       <div class="k-card k-horizontal-card">
         <div class="k-h-info">
           <div class="k-h-title-row">
             <h3>إتري • ITRI #3</h3>
-            <span class="k-pill-outline">قريباً • TBA</span>
+            <span class="k-pill-outline" data-i18n="next_badge">قريباً</span>
           </div>
           <ul class="k-info-list">
-            <li><strong>التاريخ:</strong> قريباً (TBA)</li>
-            <li><strong>المكان:</strong> الدار البيضاء، المغرب</li>
-            <li><strong>النظام:</strong> Super Smash Bros. Ultimate — Double Elimination</li>
-            <li><strong>الرسوم:</strong> <span dir="ltr">0 – 10 MAD</span></li>
+            <li data-i18n="next_date"><strong>التاريخ:</strong> قريباً</li>
+            <li data-i18n="next_loc"><strong>المكان:</strong> الدار البيضاء، المغرب</li>
+            <li data-i18n="next_format"><strong>النظام:</strong> Super Smash Bros. Ultimate — إقصاء مزدوج</li>
+            <li data-i18n="next_entry"><strong>الرسوم:</strong> <span dir="ltr">0 – 10 MAD</span></li>
           </ul>
-          <a href="https://discord.gg" target="_blank" class="btn-pill-black">تابع الإعلان على Discord</a>
+          <a href="https://discord.gg" target="_blank" class="btn-pill-black" data-i18n="next_btn">تابع الإعلان على ديسكورد</a>
         </div>
         <div class="k-h-thumb">
           <img src="placeholder.png" alt="إتري • ITRI #3">
@@ -110,31 +179,31 @@
       </div>
     </section>
 
-    <!-- SECTION : CHIFFRES CLÉS EN 3 COLONNES (EXACTEMENT COMME KOWLOON) -->
+    <!-- STATISTIQUES -->
     <section class="k-section">
-      <h2 class="k-section-title">إحصائيات السلسلة (Stats)</h2>
+      <h2 class="k-section-title" data-i18n="stats_title">إحصائيات السلسلة</h2>
       <div class="k-stats-grid">
         <div class="k-stat-card">
           <span class="k-stat-num">2</span>
-          <span class="k-stat-label">النسخ المنظمة</span>
+          <span class="k-stat-label" data-i18n="stat_1">النسخ المنظمة</span>
         </div>
         <div class="k-stat-card">
           <span class="k-stat-num">10</span>
-          <span class="k-stat-label">إجمالي المشاركين</span>
+          <span class="k-stat-label" data-i18n="stat_2">إجمالي المشاركين</span>
         </div>
         <div class="k-stat-card">
           <span class="k-stat-num" dir="ltr">16 – 32</span>
-          <span class="k-stat-label">الطاقة الاستيعابية</span>
+          <span class="k-stat-label" data-i18n="stat_3">الطاقة الاستيعابية</span>
         </div>
       </div>
     </section>
 
-    <!-- SECTION : HISTORIQUE DES RÉSULTATS (TABLEAU TSH) -->
+    <!-- HISTORIQUE DES RÉSULTATS -->
     <section class="k-section" id="history">
       <div class="k-bar-header">
-        <h2 class="k-section-title">سجل النسخ والنتائج (Results)</h2>
+        <h2 class="k-section-title" data-i18n="hist_title">سجل النسخ والنتائج</h2>
         <div class="tsh-controls">
-          <button class="tsh-btn active" data-filter="all">الكل (2)</button>
+          <button class="tsh-btn active" data-filter="all" data-i18n="filter_all">الكل (2)</button>
           <button class="tsh-btn" data-filter="free">0 MAD</button>
           <button class="tsh-btn" data-filter="paid">10 MAD</button>
         </div>
@@ -145,61 +214,20 @@
           <table>
             <thead>
               <tr>
-                <th>النسخة</th>
-                <th>التاريخ</th>
-                <th>المكان</th>
-                <th>الرسوم</th>
-                <th>المشاركون</th>
-                <th>البطل</th>
-                <th>الوصيف</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="tsh-row" data-type="paid">
-                <td><strong>إتري • ITRI #2</strong></td>
-                <td dir="ltr">2026-12-27</td>
-                <td>عين السبع (Marché Addoha)</td>
-                <td dir="ltr">10 MAD</td>
-                <td>3</td>
-                <td class="winner">m12</td>
-                <td>Po</td>
-              </tr>
-              <tr class="tsh-row" data-type="free">
-                <td><strong>إتري • ITRI #1</strong></td>
-                <td dir="ltr">2026-12-19</td>
-                <td>شارع الجذور (Rue des Racines)</td>
-                <td dir="ltr">0 MAD</td>
-                <td>7</td>
-                <td class="winner">m12</td>
-                <td>Youssef</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
+                <th data-i18n="th_name">النسخة</th>
+                <th data-i18n="th_date">التاريخ</th>
+                <th data-i18n="th_venue">المكان</th>
+الرسوم
+المشاركون
+البطل
+الوصيف
+2026-12-27عين السبع (Marché Addoha)10 MAD3m12Po2026-12-19شارع الجذور (Rue des Racines)0 MAD7m12Youssefstart.gg
+Discord
+Instagram
+YouTube
 
-  </main>
+تواصل معنا
 
-  <!-- 4. PIED DE PAGE ÉPURÉ FAÇON KOWLOON -->
-  <footer class="footer">
-    <div class="footer-container">
-      <div class="footer-top">
-        <div class="footer-links">
-          <a href="https://start.gg" target="_blank">start.gg</a>
-          <a href="https://discord.gg" target="_blank">Discord</a>
-          <a href="https://instagram.com" target="_blank">Instagram</a>
-          <a href="https://youtube.com" target="_blank">YouTube</a>
-        </div>
-        <a href="https://discord.gg" target="_blank" class="btn-pill-black">تواصل معنا</a>
-      </div>
-      <div class="footer-bottom">
-        <img src="logo.svg" alt="ITRI" class="footer-emblem">
-        <span>© إتري • ITRI — تنظيم أيوب تراب (TERRAB Ayoub) • الدار البيضاء، المغرب</span>
-      </div>
-    </div>
-  </footer>
 
-  <script src="script.js"></script>
-</body>
-</html>
+
+© إتري • ITRI — تنظيم أيوب تراب • الدار البيضاء، المغرب
