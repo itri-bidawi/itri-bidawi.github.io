@@ -25,12 +25,13 @@ html, body {
   scroll-behavior: smooth;
 }
 
-/* Typographie dédiée : Readex Pro pour l'arabe, Roboto / Roboto Condensed façon TSH pour FR et EN */
+/* Typographie arabe inchangée (Readex Pro) */
 html[lang="ar"] body {
   font-family: var(--font-ar), sans-serif;
   line-height: 1.75;
 }
 
+/* Typographie latine TSH (Roboto + Roboto Condensed) */
 html[lang="fr"] body,
 html[lang="en"] body {
   font-family: var(--font-tsh-body), sans-serif;
@@ -69,12 +70,6 @@ html[lang="en"] .nav-cta {
   font-family: var(--font-tsh-display), sans-serif;
   font-weight: 700;
   letter-spacing: 0.02em;
-}
-
-html[lang="fr"] .nav-title,
-html[lang="en"] .nav-title {
-  font-size: 1.45rem;
-  letter-spacing: 0.04em;
 }
 
 
