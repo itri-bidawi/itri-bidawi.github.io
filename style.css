@@ -24,17 +24,34 @@ html, body {
   scroll-behavior: smooth;
 }
 
-body {
-  font-family: var(--font-ar), var(--font-en), sans-serif;
-  background-color: var(--white);
-  color: var(--black);
-  margin: 0;
+/* Typographie dédiée : Readex Pro pour l'arabe, Barlow Condensed pour FR et EN */
+html[lang="ar"] body {
+  font-family: var(--font-ar), sans-serif;
   line-height: 1.75;
 }
 
+html[lang="fr"] body,
+html[lang="en"] body {
+  font-family: var(--font-en), sans-serif;
+  font-size: 1.08rem;
+  line-height: 1.55;
+}
+
+body {
+  background-color: var(--white);
+  color: var(--black);
+  margin: 0;
+}
+
 h1, h2, h3, .nav-title, .k-stat-num, th, .tsh-btn, .btn-pill-black, .nav-cta, .lang-btn, .yt-promo-badge {
-  font-family: var(--font-ar), var(--font-en), sans-serif;
   font-weight: 700;
+}
+
+html[lang="fr"] .nav-title,
+html[lang="en"] .nav-title {
+  font-weight: 800;
+  font-size: 1.45rem;
+  letter-spacing: 0.04em;
 }
 
 a {
@@ -151,7 +168,7 @@ a:hover {
 .nav-link {
   position: relative;
   color: var(--black);
-  font-size: 0.92rem;
+  font-size: 0.96rem;
   padding: 4px 0;
 }
 
@@ -190,7 +207,7 @@ a:hover {
 .lang-btn {
   font-family: var(--font-en), sans-serif;
   font-weight: 800;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   padding: 4px 11px;
   border: 0;
   background-color: var(--white);
@@ -213,7 +230,7 @@ a:hover {
   color: var(--white);
   padding: 8px 18px;
   border-radius: 999px;
-  font-size: 0.86rem;
+  font-size: 0.9rem;
   white-space: nowrap;
 }
 
@@ -256,14 +273,14 @@ a:hover {
 }
 
 .yt-promo-header h1 {
-  font-size: clamp(2rem, 4.8vw, 3rem);
+  font-size: clamp(2rem, 4.8vw, 3.1rem);
   margin: 0 0 8px 0;
   color: var(--black);
-  line-height: 1.2;
+  line-height: 1.15;
 }
 
 .yt-promo-header p {
-  font-size: 1.02rem;
+  font-size: 1.05rem;
   margin: 0 0 20px 0;
   color: var(--black);
 }
@@ -278,7 +295,7 @@ a:hover {
   border: 1.5px solid var(--black);
   border-radius: 999px;
   color: var(--black);
-  font-size: 0.94rem;
+  font-size: 0.96rem;
   transition: all 0.25s var(--tsh-ease);
 }
 
@@ -402,7 +419,7 @@ a:hover {
 }
 
 .k-section-title {
-  font-size: 1.25rem;
+  font-size: 1.3rem;
   margin: 0 0 14px 0;
   color: var(--black);
 }
@@ -423,7 +440,7 @@ a:hover {
 
 .k-card p {
   margin: 0 0 12px 0;
-  font-size: 0.98rem;
+  font-size: 1.02rem;
 }
 
 .k-card p:last-child {
@@ -432,12 +449,12 @@ a:hover {
 
 /* DERNIÈRE ÉDITION */
 .k-event-head h3 {
-  font-size: 1.4rem;
+  font-size: 1.45rem;
   margin: 0 0 6px 0;
 }
 
 .k-meta {
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   margin: 0 0 18px 0;
 }
 
@@ -463,7 +480,7 @@ a:hover {
   color: var(--white);
   padding: 9px 22px;
   border-radius: 999px;
-  font-size: 0.9rem;
+  font-size: 0.94rem;
 }
 
 .btn-pill-black:hover {
@@ -494,7 +511,7 @@ a:hover {
 
 .k-h-title-row h3 {
   margin: 0;
-  font-size: 1.35rem;
+  font-size: 1.4rem;
 }
 
 .k-pill-outline {
@@ -502,7 +519,7 @@ a:hover {
   color: var(--black);
   padding: 2px 12px;
   border-radius: 999px;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 700;
 }
 
@@ -510,7 +527,7 @@ a:hover {
   list-style: none;
   padding: 0;
   margin: 0 0 16px 0;
-  font-size: 0.92rem;
+  font-size: 0.96rem;
 }
 
 .k-info-list li {
@@ -554,14 +571,14 @@ a:hover {
 
 .k-stat-num {
   display: block;
-  font-size: 2.1rem;
+  font-size: 2.2rem;
   color: var(--blue);
   line-height: 1.2;
   margin-bottom: 4px;
 }
 
 .k-stat-label {
-  font-size: 0.88rem;
+  font-size: 0.92rem;
   font-weight: 600;
   color: var(--black);
 }
@@ -593,7 +610,7 @@ a:hover {
   border: 1.5px solid var(--black);
   padding: 5px 14px;
   border-radius: 999px;
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -627,7 +644,7 @@ a:hover {
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.94rem;
+  font-size: 0.96rem;
 }
 
 [dir="rtl"] th, [dir="rtl"] td { text-align: right; }
@@ -704,7 +721,7 @@ td.winner {
 
 .footer-links a {
   color: var(--black);
-  font-size: 0.92rem;
+  font-size: 0.96rem;
 }
 
 .footer-links a:hover {
@@ -715,7 +732,7 @@ td.winner {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   color: var(--black);
 }
 
