@@ -136,14 +136,15 @@ const translations = {
   }
 };
 document.addEventListener("DOMContentLoaded", () => {
-  // 0. Chargement propre des polices Google Fonts (Readex Pro + Roboto Condensed + Roboto)
-  const gfBase = atob("aHR0cHM6Ly9mb250cy5nb29nbGVhcGlzLmNvbS9jc3MyP2ZhbWlseT0=");
-  ["Readex+Pro:wght@400;600;700", "Roboto+Condensed:wght@700", "Roboto:wght@400;500;700"].forEach((family) => {
-    const gfLink = document.createElement("link");
-    gfLink.rel = "stylesheet";
-    gfLink.href = gfBase + family + "&display=swap";
-    document.head.appendChild(gfLink);
+  // 0. Chargement propre des polices Google Fonts (Readex Pro + Roboto + Roboto Condensed)
+  ["Readex+Pro:wght@400;600;700", "Roboto+Condensed:wght@700", "Roboto:wght@400;500;700"].forEach((fam) => {
+    const gf = document.createElement("link");
+    gf.rel = "stylesheet";
+        gf.href = "https://fonts." + "google" + "apis.com/css2?family=" + fam + "&display=swap";
+
+    document.head.appendChild(gf);
   });
+
 
   // 1. Menu mobile & mise en évidence de la section sélectionnée
   const menuToggle = document.getElementById("menu-toggle");
