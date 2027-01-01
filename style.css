@@ -1,15 +1,16 @@
 :root {
-  --font: 'Noto Sans Arabic', 'Roboto', sans-serif;
-  --bg-page: #ffffff;
-  --bg-subtle: #f8fafc;
+  --font-ar: 'Cairo', sans-serif;
+  --font-en: 'Barlow Condensed', sans-serif;
+  --bg-body: #f4f6f9;
+  --bg-surface: #ffffff;
   --bg-dark: #0f172a;
   --brand-blue: #0052cc;
-  --brand-blue-hover: #003d99;
-  --brand-blue-soft: #eff6ff;
+  --brand-blue-dark: #003d99;
+  --brand-blue-soft: #eef4ff;
   --border-color: #e2e8f0;
-  --text-main: #0f172a;
-  --text-secondary: #475569;
-  --radius: 8px;
+  --text-main: #111827;
+  --text-muted: #4b5563;
+  --radius: 12px;
   --tsh-ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -22,18 +23,18 @@ html {
 }
 
 body {
-  font-family: var(--font);
-  background-color: var(--bg-page);
+  font-family: var(--font-ar), var(--font-en), sans-serif;
+  background-color: var(--bg-body);
   color: var(--text-main);
   margin: 0;
-  line-height: 1.65;
+  line-height: 1.7;
   overflow-x: hidden;
 }
 
-h1, h2, h3, .nav-title, .stat-number, .infobox-header, .infobox-subheader, .tournaments th, .tsh-badge, .tsh-btn, .btn-primary, .btn-secondary {
-  font-family: var(--font);
+h1, h2, h3, .nav-title, .section-label, .infobox-header, .infobox-subheader, th, .tsh-badge, .tsh-btn, .btn-primary, .btn-secondary {
+  font-family: var(--font-ar), var(--font-en), sans-serif;
   font-weight: 900;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.02em;
 }
 
 a {
@@ -43,17 +44,22 @@ a {
   transition: color 0.2s ease;
 }
 
-/* NAVBAR FAÇON BP (EMBLÈME AUTONOME SUR FOND BLANC PUR) */
+a:hover {
+  color: var(--brand-blue-dark);
+}
+
+/* NAVBAR ÉPURÉE (KOWLOON + EMBLÈME FAÇON BP) */
 .navbar {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border-color);
 }
 
 .nav-container {
-  max-width: 1160px;
+  max-width: 1080px;
   margin: 0 auto;
   padding: 14px 20px;
   display: flex;
@@ -64,13 +70,13 @@ a {
 .nav-brand {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   color: var(--text-main);
 }
 
 .nav-emblem {
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   display: block;
   transition: transform 0.6s var(--tsh-ease);
 }
@@ -80,23 +86,20 @@ a {
 }
 
 .nav-title {
-  font-size: 1.3rem;
-  color: var(--text-main);
+  font-size: 1.35rem;
 }
 
-.nav-sep {
+.nav-dot {
   color: var(--brand-blue);
-  margin: 0 2px;
 }
 
 .nav-links {
   display: flex;
-  align-items: center;
-  gap: 26px;
+  gap: 24px;
 }
 
 .nav-links a {
-  color: var(--text-secondary);
+  color: var(--text-muted);
   font-size: 0.95rem;
 }
 
@@ -104,90 +107,77 @@ a {
   color: var(--brand-blue);
 }
 
-.nav-links .nav-cta {
-  background-color: var(--brand-blue);
-  color: #ffffff;
-  padding: 9px 18px;
-  border-radius: 6px;
-}
-
-.nav-links .nav-cta:hover {
-  background-color: var(--brand-blue-hover);
-  color: #ffffff;
-}
-
-/* SECTION HERO ÉPURÉE FAÇON BP (EMBLÈME LIBRE SANS CADRE) */
+/* HERO SECTION ÉPURÉE (EMBLÈME LIBRE FAÇON BP) */
 .hero-section {
-  background-color: #ffffff;
+  background-color: var(--bg-surface);
   border-bottom: 1px solid var(--border-color);
-  padding: 64px 20px;
+  padding: 56px 20px;
 }
 
 .hero-container {
-  max-width: 1160px;
+  max-width: 1080px;
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 48px;
+  gap: 40px;
 }
 
 .hero-text {
-  flex: 1 1 560px;
+  flex: 1 1 540px;
 }
 
 .tsh-badge {
   display: inline-block;
+  font-family: var(--font-en), sans-serif;
   background-color: var(--brand-blue-soft);
   color: var(--brand-blue);
-  font-size: 0.78rem;
-  padding: 5px 12px;
-  border-radius: 4px;
-  margin-bottom: 16px;
-  border-right: 4px solid var(--brand-blue);
+  font-size: 0.85rem;
+  padding: 4px 12px;
+  border-radius: 6px;
+  margin-bottom: 12px;
 }
 
 .hero-text h1 {
-  font-size: 2.9rem;
-  margin: 0 0 16px 0;
-  color: var(--text-main);
+  font-size: 3rem;
+  margin: 0 0 12px 0;
   line-height: 1.15;
+  color: var(--bg-dark);
 }
 
 .hero-lead {
-  font-size: 1.15rem;
-  color: var(--text-secondary);
-  margin: 0 0 30px 0;
-  max-width: 600px;
-  font-weight: 400;
+  font-size: 1.12rem;
+  color: var(--text-muted);
+  margin: 0 0 26px 0;
+  max-width: 560px;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 12px;
 }
 
 .btn-primary {
   background-color: var(--brand-blue);
   color: #ffffff;
-  padding: 13px 24px;
-  border-radius: 6px;
+  padding: 11px 22px;
+  border-radius: 8px;
   font-size: 0.95rem;
 }
 
 .btn-primary:hover {
-  background-color: var(--brand-blue-hover);
+  background-color: var(--brand-blue-dark);
   color: #ffffff;
 }
 
 .btn-secondary {
-  background-color: #ffffff;
+  background-color: var(--bg-body);
   color: var(--text-main);
   border: 1px solid var(--border-color);
-  padding: 13px 24px;
-  border-radius: 6px;
+  padding: 11px 22px;
+  border-radius: 8px;
   font-size: 0.95rem;
 }
 
@@ -197,194 +187,124 @@ a {
 }
 
 .hero-emblem-wrap {
-  flex: 0 0 220px;
+  flex: 0 0 200px;
   display: flex;
   justify-content: center;
-  align-items: center;
 }
 
 .hero-emblem {
-  width: 200px;
-  height: 200px;
+  width: 185px;
+  height: 185px;
   display: block;
-  transition: transform 0.8s var(--tsh-ease);
 }
 
-.hero-emblem:hover {
-  transform: rotate(45deg) scale(1.03);
-}
-
-/* CHIFFRES CLÉS */
-.stats-bar {
-  background-color: var(--bg-dark);
-  color: #ffffff;
-  padding: 30px 20px;
-}
-
-.stats-container {
-  max-width: 1160px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+/* CONTENEUR PRINCIPAL STYLE KOWLOON */
+.page-wrapper {
+  max-width: 1080px;
+  margin: 36px auto 64px auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
   gap: 24px;
-  text-align: center;
 }
 
-.stat-number {
-  display: block;
-  font-size: 1.95rem;
-  color: #60a5fa;
-  line-height: 1.2;
-}
-
-.stat-label {
-  font-size: 0.88rem;
-  color: #cbd5e1;
-  font-weight: 600;
-}
-
-/* CARTES DERNIÈRE / PROCHAINE ÉDITION */
-.highlights-section {
-  padding: 44px 20px 10px 20px;
-}
-
-.section-container {
-  max-width: 1160px;
-  margin: 0 auto;
-}
-
-.cards-grid-2 {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 22px;
-}
-
-.highlight-card {
-  background-color: var(--bg-subtle);
+.clean-card {
+  background-color: var(--bg-surface);
   border: 1px solid var(--border-color);
   border-radius: var(--radius);
-  padding: 24px;
+  padding: 28px 30px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
 }
 
-.highlight-card.accent-border {
+.accent-card {
   border-right: 4px solid var(--brand-blue);
-  background-color: #ffffff;
 }
 
-.card-tag {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 800;
-  color: var(--text-secondary);
-  background-color: #e2e8f0;
-  padding: 3px 10px;
-  border-radius: 4px;
-  margin-bottom: 10px;
+.section-label {
+  font-family: var(--font-en), var(--font-ar), sans-serif;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 4px;
 }
 
-.card-tag.blue {
-  background-color: var(--brand-blue-soft);
+.section-label.blue {
   color: var(--brand-blue);
 }
 
-.highlight-card h3 {
-  margin: 0 0 6px 0;
-  font-size: 1.3rem;
-}
-
-.card-meta {
-  margin: 0 0 8px 0;
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-}
-
-.card-result {
-  margin: 0 0 14px 0;
-  font-size: 0.95rem;
-}
-
-.card-link {
-  font-size: 0.9rem;
-}
-
-/* CONTENEUR PRINCIPAL + INFOBOX LIQUIPEDIA */
-.vitrine-container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 36px;
-  max-width: 1160px;
-  margin: 40px auto 64px auto;
-  padding: 0 20px;
-}
-
-.main-content {
-  flex: 1 1 640px;
-}
-
-.content-block {
-  margin-bottom: 48px;
-}
-
-.content-block h2 {
+.clean-card h2 {
   font-size: 1.45rem;
   margin: 0 0 14px 0;
-  padding-bottom: 8px;
-  border-bottom: 2px solid var(--border-color);
+  color: var(--bg-dark);
 }
 
-.section-desc {
-  color: var(--text-secondary);
-  margin-bottom: 20px;
+.clean-card h3 {
+  font-size: 1.3rem;
+  margin: 0 0 12px 0;
+  color: var(--bg-dark);
 }
 
-/* GRILLE DES SERVICES B2B (STYLE BP) */
-.services-grid {
+.clean-card p {
+  margin: 0 0 12px 0;
+  color: var(--text-muted);
+}
+
+.clean-card p:last-child {
+  margin-bottom: 0;
+}
+
+/* GRILLE DERNIÈRE / PROCHAINE ÉDITION */
+.grid-2 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
 }
 
-.service-card {
-  background-color: var(--bg-subtle);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius);
-  padding: 22px;
-  transition: transform 0.25s var(--tsh-ease), border-color 0.2s ease;
+.meta-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px 0;
 }
 
-.service-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--brand-blue);
+.meta-list li {
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+  color: var(--text-muted);
 }
 
-.service-card h3 {
-  font-size: 1.05rem;
+.highlight-blue {
   color: var(--brand-blue);
-  margin: 0 0 8px 0;
+  font-weight: 900;
 }
 
-.service-card p {
-  margin: 0;
+.text-link {
   font-size: 0.92rem;
-  color: var(--text-secondary);
+  display: inline-block;
 }
 
-/* TABLEAU DES TOURNOIS (SCOREBOARD TSH) */
-.section-header-bar {
+/* LAYOUT TABLEAU + INFOBOX */
+.split-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.main-col {
+  flex: 1 1 620px;
+}
+
+.table-header-bar {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  margin-bottom: 16px;
-  border-bottom: 2px solid var(--border-color);
-  padding-bottom: 8px;
+  margin-bottom: 18px;
 }
 
-.section-header-bar h2 {
+.table-header-bar h2 {
   margin: 0;
-  border: 0;
-  padding: 0;
 }
 
 .tsh-controls {
@@ -393,12 +313,13 @@ a {
 }
 
 .tsh-btn {
-  background-color: var(--bg-subtle);
+  font-family: var(--font-en), var(--font-ar), sans-serif;
+  background-color: var(--bg-body);
   color: var(--text-main);
   border: 1px solid var(--border-color);
   padding: 6px 12px;
-  border-radius: 5px;
-  font-size: 0.8rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
   cursor: pointer;
   transition: all 0.2s var(--tsh-ease);
 }
@@ -412,16 +333,16 @@ a {
 .table-responsive {
   overflow-x: auto;
   border: 1px solid var(--border-color);
-  border-radius: var(--radius);
+  border-radius: 8px;
 }
 
-.tournaments table {
+.main-col table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.93rem;
+  font-size: 0.95rem;
 }
 
-.tournaments th {
+.main-col th {
   background-color: var(--bg-dark);
   color: #ffffff;
   padding: 12px 14px;
@@ -429,59 +350,59 @@ a {
   white-space: nowrap;
 }
 
-.tournaments td {
+.main-col td {
   padding: 12px 14px;
   border-bottom: 1px solid var(--border-color);
   font-weight: 700;
   white-space: nowrap;
 }
 
-.tournaments tbody tr:nth-child(even) {
-  background-color: var(--bg-subtle);
+.main-col tbody tr:nth-child(even) {
+  background-color: var(--bg-body);
 }
 
-.tournaments td.winner {
+.main-col td.winner {
   color: var(--brand-blue);
   font-weight: 900;
 }
 
-/* INFOBOX LATÉRALE LIQUIPEDIA */
+/* INFOBOX COMPACTE */
 .infobox {
-  flex: 0 0 300px;
+  flex: 0 0 290px;
+  background-color: var(--bg-surface);
   border: 1px solid var(--border-color);
-  background-color: var(--bg-subtle);
   border-radius: var(--radius);
   overflow: hidden;
   font-size: 0.9rem;
-  align-self: flex-start;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
 }
 
 .infobox-header {
   background-color: var(--brand-blue);
   color: #ffffff;
   text-align: center;
-  padding: 13px 10px;
-  font-size: 1.1rem;
+  padding: 12px;
+  font-size: 1.15rem;
 }
 
 .infobox-logo {
+  padding: 24px;
   text-align: center;
-  padding: 28px 20px;
   background-color: #ffffff;
 }
 
 .infobox-logo img {
-  width: 130px;
-  height: 130px;
+  width: 115px;
+  height: 115px;
   display: block;
   margin: 0 auto;
 }
 
 .infobox-subheader {
-  background-color: #e2e8f0;
+  background-color: var(--bg-body);
   color: var(--text-main);
   text-align: center;
-  padding: 7px;
+  padding: 6px;
   font-size: 0.85rem;
   border-top: 1px solid var(--border-color);
   border-bottom: 1px solid var(--border-color);
@@ -499,58 +420,48 @@ a {
 }
 
 .infobox th {
-  width: 42%;
-  color: var(--text-secondary);
+  width: 40%;
+  color: var(--text-muted);
   font-weight: 700;
 }
 
-.infobox td {
-  font-weight: 700;
+.infobox tr:last-child th,
+.infobox tr:last-child td {
+  border-bottom: 0;
 }
 
-.infobox-links {
-  text-align: center;
-  padding: 12px;
-  background-color: #ffffff;
-}
-
-/* PIED DE PAGE ÉPURÉ FAÇON BP */
+/* FOOTER ÉPURÉ */
 .footer {
-  background-color: #ffffff;
+  background-color: var(--bg-surface);
   border-top: 1px solid var(--border-color);
-  padding: 36px 20px;
+  padding: 28px 20px;
 }
 
 .footer-container {
-  max-width: 1160px;
+  max-width: 1080px;
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
 }
 
 .footer-brand {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
 }
 
 .footer-brand img {
-  width: 42px;
-  height: 42px;
-}
-
-.footer-brand p {
-  margin: 2px 0 0 0;
-  font-size: 0.88rem;
-  color: var(--text-secondary);
+  width: 32px;
+  height: 32px;
 }
 
 .footer-links {
   display: flex;
-  flex-wrap: wrap;
   gap: 20px;
 }
 
@@ -566,16 +477,20 @@ a {
 }
 
 .tsh-anim-main {
-animation: tshWipeInRight 0.6s var(--tsh-ease) forwards;
+  animation: tshWipeInRight 0.6s var(--tsh-ease) forwards;
 }
+
 .tsh-row {
-opacity: 0;
+  opacity: 0;
 }
+
 .tsh-row.tsh-visible {
-animation: tshRowSlide 0.4s var(--tsh-ease) forwards;
+  animation: tshRowSlide 0.4s var(--tsh-ease) forwards;
 }
+
 @media (max-width: 768px) {
-.nav-links { display: none; }
-.hero-emblem-wrap { flex: 1 1 100%; }
-.hero-emblem { width: 150px; height: 150px; }
+  .nav-links { display: none; }
+  .hero-emblem-wrap { flex: 1 1 100%; }
+  .hero-emblem { width: 145px; height: 145px; }
+  .infobox { flex: 1 1 100%; }
 }
