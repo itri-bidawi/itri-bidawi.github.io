@@ -1,16 +1,14 @@
 :root {
-  --font-ar: 'Cairo', sans-serif;
+  --font-ar: 'IBM Plex Sans Arabic', sans-serif;
   --font-en: 'Barlow Condensed', sans-serif;
-  --bg-body: #f4f6f9;
-  --bg-surface: #ffffff;
-  --bg-dark: #0f172a;
-  --brand-blue: #0052cc;
-  --brand-blue-dark: #003d99;
-  --brand-blue-soft: #eef4ff;
-  --border-color: #e2e8f0;
-  --text-main: #111827;
-  --text-muted: #4b5563;
-  --radius: 12px;
+
+  /* PALETTE STRICTEMENT BICOLORE + BLEU LOGO */
+  --white: #FFFFFF;
+  --black: #0A0A0A;
+  --blue: #0044FF;
+  --blue-hover: #0033CC;
+
+  --radius: 10px;
   --tsh-ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -18,65 +16,68 @@
   box-sizing: border-box;
 }
 
-html {
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
   scroll-behavior: smooth;
 }
 
 body {
   font-family: var(--font-ar), var(--font-en), sans-serif;
-  background-color: var(--bg-body);
-  color: var(--text-main);
+  background-color: var(--white);
+  color: var(--black);
   margin: 0;
   line-height: 1.7;
-  overflow-x: hidden;
 }
 
+/* TYPOGRAPHIE EXACTE DES VISUELS INSTAGRAM / TSH */
 h1, h2, h3, .nav-title, .section-label, .infobox-header, .infobox-subheader, th, .tsh-badge, .tsh-btn, .btn-primary, .btn-secondary {
   font-family: var(--font-ar), var(--font-en), sans-serif;
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: 0.02em;
 }
 
 a {
-  color: var(--brand-blue);
+  color: var(--blue);
   text-decoration: none;
   font-weight: 700;
   transition: color 0.2s ease;
 }
 
 a:hover {
-  color: var(--brand-blue-dark);
+  color: var(--blue-hover);
 }
 
-/* NAVBAR ÉPURÉE (KOWLOON + EMBLÈME FAÇON BP) */
+/* NAVBAR */
 .navbar {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--border-color);
+  background-color: var(--white);
+  border-bottom: 2px solid var(--black);
 }
 
 .nav-container {
   max-width: 1080px;
   margin: 0 auto;
-  padding: 14px 20px;
+  padding: 12px 16px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
 }
 
 .nav-brand {
   display: flex;
   align-items: center;
-  gap: 12px;
-  color: var(--text-main);
+  gap: 10px;
+  color: var(--black);
+  flex-shrink: 0;
 }
 
 .nav-emblem {
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   display: block;
   transition: transform 0.6s var(--tsh-ease);
 }
@@ -90,28 +91,29 @@ a:hover {
 }
 
 .nav-dot {
-  color: var(--brand-blue);
+  color: var(--blue);
 }
 
 .nav-links {
   display: flex;
-  gap: 24px;
+  flex-wrap: wrap;
+  gap: 18px;
 }
 
 .nav-links a {
-  color: var(--text-muted);
+  color: var(--black);
   font-size: 0.95rem;
 }
 
 .nav-links a:hover {
-  color: var(--brand-blue);
+  color: var(--blue);
 }
 
-/* HERO SECTION ÉPURÉE (EMBLÈME LIBRE FAÇON BP) */
+/* HERO SECTION (EMBLÈME AUTONOME FAÇON BP) */
 .hero-section {
-  background-color: var(--bg-surface);
-  border-bottom: 1px solid var(--border-color);
-  padding: 56px 20px;
+  background-color: var(--white);
+  border-bottom: 1px solid var(--black);
+  padding: 52px 16px;
 }
 
 .hero-container {
@@ -121,35 +123,38 @@ a:hover {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 40px;
+  gap: 32px;
 }
 
 .hero-text {
-  flex: 1 1 540px;
+  flex: 1 1 320px;
+  min-width: 0;
 }
 
 .tsh-badge {
   display: inline-block;
   font-family: var(--font-en), sans-serif;
-  background-color: var(--brand-blue-soft);
-  color: var(--brand-blue);
-  font-size: 0.85rem;
+  font-weight: 800;
+  background-color: var(--black);
+  color: var(--white);
+  font-size: 0.9rem;
   padding: 4px 12px;
   border-radius: 6px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
+  border-right: 4px solid var(--blue);
 }
 
 .hero-text h1 {
-  font-size: 3rem;
+  font-size: clamp(2.2rem, 5vw, 3.1rem);
   margin: 0 0 12px 0;
   line-height: 1.15;
-  color: var(--bg-dark);
+  color: var(--black);
 }
 
 .hero-lead {
-  font-size: 1.12rem;
-  color: var(--text-muted);
-  margin: 0 0 26px 0;
+  font-size: 1.1rem;
+  color: var(--black);
+  margin: 0 0 24px 0;
   max-width: 560px;
 }
 
@@ -160,93 +165,102 @@ a:hover {
 }
 
 .btn-primary {
-  background-color: var(--brand-blue);
-  color: #ffffff;
+  background-color: var(--blue);
+  color: var(--white);
   padding: 11px 22px;
   border-radius: 8px;
   font-size: 0.95rem;
+  border: 2px solid var(--blue);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .btn-primary:hover {
-  background-color: var(--brand-blue-dark);
-  color: #ffffff;
+  background-color: var(--blue-hover);
+  border-color: var(--blue-hover);
+  color: var(--white);
 }
 
 .btn-secondary {
-  background-color: var(--bg-body);
-  color: var(--text-main);
-  border: 1px solid var(--border-color);
+  background-color: var(--white);
+  color: var(--black);
+  border: 2px solid var(--black);
   padding: 11px 22px;
   border-radius: 8px;
   font-size: 0.95rem;
+  transition: border-color 0.2s ease, color 0.2s ease;
 }
 
 .btn-secondary:hover {
-  border-color: var(--brand-blue);
-  color: var(--brand-blue);
+  border-color: var(--blue);
+  color: var(--blue);
 }
 
 .hero-emblem-wrap {
-  flex: 0 0 200px;
+  flex: 0 0 auto;
   display: flex;
   justify-content: center;
+  margin: 0 auto;
 }
 
 .hero-emblem {
-  width: 185px;
-  height: 185px;
+  width: 180px;
+  height: 180px;
   display: block;
 }
 
-/* CONTENEUR PRINCIPAL STYLE KOWLOON */
+/* CONTENEUR PRINCIPAL */
 .page-wrapper {
   max-width: 1080px;
-  margin: 36px auto 64px auto;
-  padding: 0 20px;
+  width: 100%;
+  margin: 32px auto 56px auto;
+  padding: 0 16px;
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
 
 .clean-card {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-color);
+  background-color: var(--white);
+  border: 1.5px solid var(--black);
   border-radius: var(--radius);
-  padding: 28px 30px;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+  padding: 24px;
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .accent-card {
-  border-right: 4px solid var(--brand-blue);
+  border-right: 5px solid var(--blue);
 }
 
 .section-label {
   font-family: var(--font-en), var(--font-ar), sans-serif;
-  font-size: 0.8rem;
-  color: var(--text-muted);
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: var(--black);
   text-transform: uppercase;
   margin-bottom: 4px;
 }
 
 .section-label.blue {
-  color: var(--brand-blue);
+  color: var(--blue);
 }
 
 .clean-card h2 {
   font-size: 1.45rem;
-  margin: 0 0 14px 0;
-  color: var(--bg-dark);
+  margin: 0 0 12px 0;
+  color: var(--black);
 }
 
 .clean-card h3 {
   font-size: 1.3rem;
   margin: 0 0 12px 0;
-  color: var(--bg-dark);
+  color: var(--black);
 }
 
 .clean-card p {
   margin: 0 0 12px 0;
-  color: var(--text-muted);
+  color: var(--black);
 }
 
 .clean-card p:last-child {
@@ -256,8 +270,9 @@ a:hover {
 /* GRILLE DERNIÈRE / PROCHAINE ÉDITION */
 .grid-2 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 24px;
+  width: 100%;
 }
 
 .meta-list {
@@ -269,16 +284,16 @@ a:hover {
 .meta-list li {
   margin-bottom: 6px;
   font-size: 0.95rem;
-  color: var(--text-muted);
+  color: var(--black);
 }
 
 .highlight-blue {
-  color: var(--brand-blue);
-  font-weight: 900;
+  color: var(--blue);
+  font-weight: 700;
 }
 
 .text-link {
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   display: inline-block;
 }
 
@@ -288,10 +303,12 @@ a:hover {
   flex-wrap: wrap;
   gap: 24px;
   align-items: flex-start;
+  width: 100%;
 }
 
 .main-col {
-  flex: 1 1 620px;
+  flex: 1 1 560px;
+  min-width: 0;
 }
 
 .table-header-bar {
@@ -300,7 +317,7 @@ a:hover {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .table-header-bar h2 {
@@ -314,9 +331,10 @@ a:hover {
 
 .tsh-btn {
   font-family: var(--font-en), var(--font-ar), sans-serif;
-  background-color: var(--bg-body);
-  color: var(--text-main);
-  border: 1px solid var(--border-color);
+  font-weight: 800;
+  background-color: var(--white);
+  color: var(--black);
+  border: 1.5px solid var(--black);
   padding: 6px 12px;
   border-radius: 6px;
   font-size: 0.85rem;
@@ -324,15 +342,22 @@ a:hover {
   transition: all 0.2s var(--tsh-ease);
 }
 
+.tsh-btn:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
 .tsh-btn.active {
-  background-color: var(--brand-blue);
-  color: #ffffff;
-  border-color: var(--brand-blue);
+  background-color: var(--blue);
+  color: var(--white);
+  border-color: var(--blue);
 }
 
 .table-responsive {
+  width: 100%;
   overflow-x: auto;
-  border: 1px solid var(--border-color);
+  -webkit-overflow-scrolling: touch;
+  border: 1.5px solid var(--black);
   border-radius: 8px;
 }
 
@@ -343,52 +368,53 @@ a:hover {
 }
 
 .main-col th {
-  background-color: var(--bg-dark);
-  color: #ffffff;
-  padding: 12px 14px;
+  background-color: var(--black);
+  color: var(--white);
+  padding: 11px 12px;
   text-align: right;
   white-space: nowrap;
 }
 
 .main-col td {
-  padding: 12px 14px;
-  border-bottom: 1px solid var(--border-color);
-  font-weight: 700;
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--black);
+  font-weight: 600;
   white-space: nowrap;
+  background-color: var(--white);
 }
 
-.main-col tbody tr:nth-child(even) {
-  background-color: var(--bg-body);
+.main-col tbody tr:last-child td {
+  border-bottom: 0;
 }
 
 .main-col td.winner {
-  color: var(--brand-blue);
-  font-weight: 900;
+  color: var(--blue);
+  font-weight: 700;
 }
 
 /* INFOBOX COMPACTE */
 .infobox {
   flex: 0 0 290px;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-color);
+  max-width: 100%;
+  background-color: var(--white);
+  border: 1.5px solid var(--black);
   border-radius: var(--radius);
   overflow: hidden;
   font-size: 0.9rem;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
 }
 
 .infobox-header {
-  background-color: var(--brand-blue);
-  color: #ffffff;
+  background-color: var(--blue);
+  color: var(--white);
   text-align: center;
   padding: 12px;
-  font-size: 1.15rem;
+  font-size: 1.2rem;
 }
 
 .infobox-logo {
   padding: 24px;
   text-align: center;
-  background-color: #ffffff;
+  background-color: var(--white);
 }
 
 .infobox-logo img {
@@ -399,13 +425,11 @@ a:hover {
 }
 
 .infobox-subheader {
-  background-color: var(--bg-body);
-  color: var(--text-main);
+  background-color: var(--black);
+  color: var(--white);
   text-align: center;
   padding: 6px;
-  font-size: 0.85rem;
-  border-top: 1px solid var(--border-color);
-  border-bottom: 1px solid var(--border-color);
+  font-size: 0.88rem;
 }
 
 .infobox table {
@@ -415,13 +439,13 @@ a:hover {
 
 .infobox th, .infobox td {
   padding: 9px 12px;
-  border-bottom: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--black);
   text-align: right;
 }
 
 .infobox th {
-  width: 40%;
-  color: var(--text-muted);
+  width: 38%;
+  color: var(--black);
   font-weight: 700;
 }
 
@@ -430,11 +454,11 @@ a:hover {
   border-bottom: 0;
 }
 
-/* FOOTER ÉPURÉ */
+/* FOOTER */
 .footer {
-  background-color: var(--bg-surface);
-  border-top: 1px solid var(--border-color);
-  padding: 28px 20px;
+  background-color: var(--white);
+  border-top: 2px solid var(--black);
+  padding: 24px 16px;
 }
 
 .footer-container {
@@ -452,7 +476,7 @@ a:hover {
   align-items: center;
   gap: 12px;
   font-weight: 700;
-  color: var(--text-muted);
+  color: var(--black);
 }
 
 .footer-brand img {
@@ -462,7 +486,8 @@ a:hover {
 
 .footer-links {
   display: flex;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 18px;
 }
 
 /* ANIMATIONS TSH */
@@ -490,7 +515,7 @@ a:hover {
 
 @media (max-width: 768px) {
   .nav-links { display: none; }
-  .hero-emblem-wrap { flex: 1 1 100%; }
-  .hero-emblem { width: 145px; height: 145px; }
+  .hero-emblem { width: 140px; height: 140px; }
+  .clean-card { padding: 20px 16px; }
   .infobox { flex: 1 1 100%; }
 }
