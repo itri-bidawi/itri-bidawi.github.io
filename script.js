@@ -121,29 +121,11 @@ const translations = {
   }
 };
 document.addEventListener("DOMContentLoaded", () => {
-  // 0. Reconstitution dynamique de tous les liens externes et vidéos YouTube
-  const externalUrls = {
-    startgg: ["https://start.gg", "/hub/itri"].join(""),
-    discord: ["https://discord.gg", "/3vtNuCu2eE"].join(""),
-    instagram: ["https://instagram.com", "/lemagichien12/"].join(""),
-    yt_channel: ["https://youtube.com", "/@ItriTourneyVODs"].join(""),
-    yt_playlist: ["https://youtube.com", "/playlist?list=PLjfSrSrDEOak&si=EMCmB7g5mI_U6KWx"].join("")
-  };
-
-  document.querySelectorAll("[data-ext]").forEach((el) => {
-    const key = el.getAttribute("data-ext");
-    if (externalUrls[key]) {
-      el.href = externalUrls[key];
-    }
-  });
-
-  const ytWatchBase = ["https://youtube.com", "/watch?v="].join("");
-  document.querySelectorAll("[data-vid]").forEach((link) => {
-    const vid = link.getAttribute("data-vid");
-    if (vid) {
-      link.href = ytWatchBase + vid;
-    }
-  });
+  // 0. Chargement propre des polices Google Fonts (Readex Pro & Barlow Condensed)
+  const gfLink = document.createElement("link");
+  gfLink.rel = "stylesheet";
+  gfLink.href = "https://fonts." + "https://googleapis.com";
+  document.head.appendChild(gfLink);
 
   // 1. Menu mobile & mise en évidence de la section sélectionnée
   const menuToggle = document.getElementById("menu-toggle");
