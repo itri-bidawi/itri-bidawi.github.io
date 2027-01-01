@@ -9,7 +9,6 @@ const translations = {
     yt_channel: "قناة إتري على يوتيوب",
     yt_headline: "تسجيلات المباريات متوفرة الآن",
     yt_sub: "شاهد جميع مواجهات بطولات إتري بجودة عالية على قناتنا الرسمية",
-    yt_cta: "زيارة القناة الرسمية على يوتيوب",
     about_title: "ما هو إتري؟",
     about_p1: "<strong>إتري (ITRI)</strong> هو مشروع شخصي لتنظيم بطولات وتجمعات ألعاب الفيديو التنافسية بمدينة الدار البيضاء، من تأسيس وإدارة <strong>أيوب تراب</strong>.",
     about_p2: "ننظم حالياً سلسلة بطولات <strong>Super Smash Bros. Ultimate</strong> بنظام الإقصاء المزدوج ومفتوحة للجميع.",
@@ -50,7 +49,6 @@ const translations = {
     yt_channel: "Chaîne YouTube officielle",
     yt_headline: "Les rediffusions sont disponibles",
     yt_sub: "Retrouvez l'intégralité des matchs des tournois ITRI sur notre chaîne officielle",
-    yt_cta: "Visiter la chaîne Itri Tourney",
     about_title: "Qu'est-ce qu'ITRI ?",
     about_p1: "<strong>إتري (ITRI)</strong> est un projet personnel dédié à l'organisation de tournois et rassemblements de jeux vidéo compétitifs à Casablanca, fondé et géré par <strong>Ayoub TERRAB</strong>.",
     about_p2: "Nous organisons actuellement une série de tournois <strong>Super Smash Bros. Ultimate</strong> en double élimination, ouverts à tous.",
@@ -91,7 +89,6 @@ const translations = {
     yt_channel: "Official YouTube Channel",
     yt_headline: "Match VODs Are Now Available",
     yt_sub: "Watch all tournament sets from ITRI in full on our official channel",
-    yt_cta: "Visit Itri Tourney on YouTube",
     about_title: "What is ITRI?",
     about_p1: "<strong>إتري (ITRI)</strong> is a personal project organizing competitive offline video game tournaments and gatherings in Casablanca, founded and run by <strong>Ayoub TERRAB</strong>.",
     about_p2: "We currently run an open-to-all <strong>Super Smash Bros. Ultimate</strong> double elimination tournament series.",
@@ -174,15 +171,39 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 3. Carrousel horizontal (Flèche gauche = défile vers la gauche, Flèche droite = vers la droite)
+  // 3. Carrousel horizontal compact avec mise au point nette sur la miniature centrale
   const track = document.getElementById("carousel-track");
   const leftBtn = document.getElementById("carousel-left");
   const rightBtn = document.getElementById("carousel-right");
+  const slides = track ? Array.from(track.querySelectorAll(".carousel-slide")) : [];
+
+  function updateCenterSlide() {
+    if (!track || slides.length === 0) return;
+    const trackRect = track.getBoundingClientRect();
+    const trackCenter = trackRect.left + trackRect.width / 2;
+
+    let closestSlide = null;
+    let minDistance = Infinity;
+
+    slides.forEach((slide) => {
+      const rect = slide.getBoundingClientRect();
+      const slideCenter = rect.left + rect.width / 2;
+      const distance = Math.abs(trackCenter - slideCenter);
+      if (distance < minDistance) {
+        minDistance = distance;
+        closestSlide = slide;
+      }
+    });
+
+    slides.forEach((slide) => {
+      slide.classList.toggle("is-center", slide === closestSlide);
+    });
+  }
 
   if (track && leftBtn && rightBtn) {
     const getScrollStep = () => {
       const slide = track.querySelector(".carousel-slide");
-      return slide ? slide.offsetWidth + 16 : 336;
+      return slide ? slide.offsetWidth + 16 : 296;
     };
 
     leftBtn.addEventListener("click", () => {
@@ -192,6 +213,13 @@ document.addEventListener("DOMContentLoaded", () => {
     rightBtn.addEventListener("click", () => {
       track.scrollBy({ left: getScrollStep(), behavior: "smooth" });
     });
+
+    track.addEventListener("scroll", () => {
+      window.requestAnimationFrame(updateCenterSlide);
+    });
+
+    window.addEventListener("resize", updateCenterSlide);
+    updateCenterSlide();
   }
 
   // 4. Animation séquentielle des lignes du tableau (Stagger façon TSH)
