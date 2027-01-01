@@ -1,5 +1,159 @@
+const translations = {
+  ar: {
+    dir: "rtl",
+    nav_about: "حول إتري",
+    nav_last: "آخر نسخة",
+    nav_next: "القادم",
+    nav_history: "السجل",
+    nav_contact: "تواصل معنا",
+    yt_channel: "قناة إتري على يوتيوب",
+    yt_headline: "تسجيلات المباريات متوفرة الآن",
+    yt_sub: "شاهد جميع مواجهات بطولات إتري بجودة عالية على قناتنا الرسمية",
+    yt_cta: "زيارة القناة الرسمية على يوتيوب",
+    about_title: "ما هو إتري؟",
+    about_p1: "<strong>إتري (ITRI)</strong> هو مشروع شخصي لتنظيم بطولات وتجمعات ألعاب الفيديو التنافسية بمدينة الدار البيضاء، من تأسيس وإدارة <strong>أيوب تراب</strong>.",
+    about_p2: "ننظم حالياً سلسلة بطولات <strong>Super Smash Bros. Ultimate</strong> بنظام الإقصاء المزدوج ومفتوحة للجميع.",
+    last_title: "آخر نسخة",
+    last_meta: '<span dir="ltr">2026-12-27</span> • عين السبع، الدار البيضاء • البطل: <strong>m12</strong> • الوصيف: <strong>Po</strong>',
+    last_btn: "مشاهدة المباريات على يوتيوب",
+    next_title: "النسخة القادمة",
+    next_badge: "قريباً",
+    next_date: "<strong>التاريخ:</strong> قريباً",
+    next_loc: "<strong>المكان:</strong> الدار البيضاء، المغرب",
+    next_format: "<strong>النظام:</strong> Super Smash Bros. Ultimate — إقصاء مزدوج",
+    next_entry: '<strong>الرسوم:</strong> <span dir="ltr">0 – 10 MAD</span>',
+    next_btn: "تابع الإعلان على ديسكورد",
+    stats_title: "إحصائيات السلسلة",
+    stat_1: "النسخ المنظمة",
+    stat_2: "إجمالي المشاركين",
+    stat_3: "الطاقة الاستيعابية",
+    hist_title: "سجل النسخ والنتائج",
+    filter_all: "الكل (2)",
+    th_name: "النسخة",
+    th_date: "التاريخ",
+    th_venue: "المكان",
+    th_entry: "الرسوم",
+    th_entrants: "المشاركون",
+    th_winner: "البطل",
+    th_runner: "الوصيف",
+    venue_2: "عين السبع (Marché Addoha)",
+    venue_1: "شارع الجذور (Rue des Racines)",
+    footer_copy: "© إتري • ITRI — تنظيم أيوب تراب • الدار البيضاء، المغرب"
+  },
+  fr: {
+    dir: "ltr",
+    nav_about: "À propos",
+    nav_last: "Dernière édition",
+    nav_next: "Prochain tournoi",
+    nav_history: "Palmarès",
+    nav_contact: "Contact",
+    yt_channel: "Chaîne YouTube officielle",
+    yt_headline: "Les rediffusions sont disponibles",
+    yt_sub: "Retrouvez l'intégralité des matchs des tournois ITRI sur notre chaîne officielle",
+    yt_cta: "Visiter la chaîne Itri Tourney",
+    about_title: "Qu'est-ce qu'ITRI ?",
+    about_p1: "<strong>إتري (ITRI)</strong> est un projet personnel dédié à l'organisation de tournois et rassemblements de jeux vidéo compétitifs à Casablanca, fondé et géré par <strong>Ayoub TERRAB</strong>.",
+    about_p2: "Nous organisons actuellement une série de tournois <strong>Super Smash Bros. Ultimate</strong> en double élimination, ouverts à tous.",
+    last_title: "Dernière édition",
+    last_meta: '2026-12-27 • Aïn Sebaâ, Casablanca (Marché Addoha) • Vainqueur : <strong>m12</strong> • Finaliste : <strong>Po</strong>',
+    last_btn: "Voir les matchs sur YouTube",
+    next_title: "Prochaine édition",
+    next_badge: "Bientôt",
+    next_date: "<strong>Date :</strong> À annoncer",
+    next_loc: "<strong>Lieu :</strong> Casablanca, Maroc",
+    next_format: "<strong>Format :</strong> Super Smash Bros. Ultimate — Double élimination",
+    next_entry: "<strong>Entrée :</strong> 0 – 10 MAD",
+    next_btn: "Suivre l'annonce sur Discord",
+    stats_title: "Chiffres clés",
+    stat_1: "Éditions organisées",
+    stat_2: "Participants cumulés",
+    stat_3: "Capacité d'accueil",
+    hist_title: "Historique et résultats",
+    filter_all: "Tous (2)",
+    th_name: "Édition",
+    th_date: "Date",
+    th_venue: "Lieu",
+    th_entry: "Entrée",
+    th_entrants: "Joueurs",
+    th_winner: "Vainqueur",
+    th_runner: "Finaliste",
+    venue_2: "Aïn Sebaâ (Marché Addoha)",
+    venue_1: "Rue des Racines, Casablanca",
+    footer_copy: "© إتري • ITRI — Organisé par Ayoub TERRAB • Casablanca, Maroc"
+  },
+  en: {
+    dir: "ltr",
+    nav_about: "About",
+    nav_last: "Last Event",
+    nav_next: "Next Event",
+    nav_history: "Results",
+    nav_contact: "Contact",
+    yt_channel: "Official YouTube Channel",
+    yt_headline: "Match VODs Are Now Available",
+    yt_sub: "Watch all tournament sets from ITRI in full on our official channel",
+    yt_cta: "Visit Itri Tourney on YouTube",
+    about_title: "What is ITRI?",
+    about_p1: "<strong>إتري (ITRI)</strong> is a personal project organizing competitive offline video game tournaments and gatherings in Casablanca, founded and run by <strong>Ayoub TERRAB</strong>.",
+    about_p2: "We currently run an open-to-all <strong>Super Smash Bros. Ultimate</strong> double elimination tournament series.",
+    last_title: "Last Tournament",
+    last_meta: '2026-12-27 • Aïn Sebaâ, Casablanca (Marché Addoha) • Winner: <strong>m12</strong> • Runner-up: <strong>Po</strong>',
+    last_btn: "Watch Matches on YouTube",
+    next_title: "Next Tournament",
+    next_badge: "Upcoming",
+    next_date: "<strong>Date:</strong> To Be Announced",
+    next_loc: "<strong>Location:</strong> Casablanca, Morocco",
+    next_format: "<strong>Format:</strong> Super Smash Bros. Ultimate — Double Elimination",
+    next_entry: "<strong>Entry Fee:</strong> 0 – 10 MAD",
+    next_btn: "Follow updates on Discord",
+    stats_title: "Series Stats",
+    stat_1: "Events Held",
+    stat_2: "Total Entrants",
+    stat_3: "Entrant Cap",
+    hist_title: "Tournament History",
+    filter_all: "All (2)",
+    th_name: "Tournament",
+    th_date: "Date",
+    th_venue: "Venue",
+    th_entry: "Entry",
+    th_entrants: "Entrants",
+    th_winner: "Winner",
+    th_runner: "Runner-up",
+    venue_2: "Aïn Sebaâ (Marché Addoha)",
+    venue_1: "Rue des Racines, Casablanca",
+    footer_copy: "© إتري • ITRI — Organized by Ayoub TERRAB • Casablanca, Morocco"
+  }
+};
+
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Carrousel horizontal façon Kowloon
+  // 1. Gestion Trilingue (AR / FR / EN)
+  const langButtons = document.querySelectorAll(".lang-btn");
+
+  function setLanguage(lang) {
+    const dict = translations[lang];
+    if (!dict) return;
+
+    document.documentElement.lang = lang;
+    document.documentElement.dir = dict.dir;
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (dict[key]) {
+        el.innerHTML = dict[key];
+      }
+    });
+
+    langButtons.forEach((btn) => {
+      btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+    });
+  }
+
+  langButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      setLanguage(btn.getAttribute("data-lang"));
+    });
+  });
+
+  // 2. Carrousel horizontal des miniatures 1920x1080 (RTL & LTR)
   const track = document.getElementById("carousel-track");
   const prevBtn = document.getElementById("carousel-prev");
   const nextBtn = document.getElementById("carousel-next");
@@ -11,15 +165,17 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     prevBtn.addEventListener("click", () => {
-      track.scrollBy({ left: getScrollStep(), behavior: "smooth" });
+      const isRtl = document.documentElement.dir === "rtl";
+      track.scrollBy({ left: isRtl ? getScrollStep() : -getScrollStep(), behavior: "smooth" });
     });
 
     nextBtn.addEventListener("click", () => {
-      track.scrollBy({ left: -getScrollStep(), behavior: "smooth" });
+      const isRtl = document.documentElement.dir === "rtl";
+      track.scrollBy({ left: isRtl ? -getScrollStep() : getScrollStep(), behavior: "smooth" });
     });
   }
 
-  // 2. Animation séquentielle des lignes du tableau (Stagger façon TSH)
+  // 3. Animation séquentielle des lignes du tableau (Stagger façon TSH)
   const rows = Array.from(document.querySelectorAll(".tsh-row"));
   const filterButtons = document.querySelectorAll(".tsh-btn");
 
@@ -34,7 +190,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   animateRows(rows);
 
-  // 3. Filtrage dynamique des tournois
+  // 4. Filtrage dynamique des tournois
   filterButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       filterButtons.forEach((b) => b.classList.remove("active"));
@@ -58,7 +214,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 4. Compteur numérique animé TSH sur les statistiques (.k-stat-num)
+  // 5. Compteur numérique animé TSH sur les statistiques
   const statNumbers = document.querySelectorAll(".k-stat-num");
   statNumbers.forEach((el) => {
     const rawText = el.textContent.trim();
