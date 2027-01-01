@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Animation séquentielle des lignes du tableau (Stagger façon Top 8 / Bracket TSH)
+  // 1. Animation séquentielle des lignes du tableau (Stagger façon TSH)
   const rows = Array.from(document.querySelectorAll(".tsh-row"));
   const filterButtons = document.querySelectorAll(".tsh-btn");
 
@@ -7,14 +7,14 @@ document.addEventListener("DOMContentLoaded", () => {
     visibleRows.forEach((row, index) => {
       row.classList.remove("tsh-visible");
       row.style.animationDelay = `${index * 90}ms`;
-      void row.offsetWidth; // Force le recalcul CSS pour relancer l'animation TSH
+      void row.offsetWidth;
       row.classList.add("tsh-visible");
     });
   }
 
   animateRows(rows);
 
-  // 2. Filtrage dynamique des tournois (All / 0 MAD / 10 MAD) avec re-déclenchement TSH
+  // 2. Filtrage dynamique des tournois (Tous / 0 MAD / 10 MAD)
   filterButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       filterButtons.forEach((b) => b.classList.remove("active"));
@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 3. Apparition et rotation géométrique d'un pétale (45°) sur l'emblème principal façon BP
+  // 3. Apparition et rotation géométrique d'un pétale (45°) sur l'emblème principal
   const heroEmblem = document.querySelector(".hero-emblem");
   if (heroEmblem) {
     heroEmblem.style.transform = "rotate(-45deg) scale(0.92)";
@@ -49,25 +49,4 @@ document.addEventListener("DOMContentLoaded", () => {
       heroEmblem.style.opacity = "1";
     });
   }
-
-  // 4. Compteur animé sur les chiffres clés (style KOWLOON / Scoreboard TSH)
-  const statNumbers = document.querySelectorAll(".stat-number");
-  statNumbers.forEach((el) => {
-    const rawText = el.textContent.trim();
-    if (/^\d+$/.test(rawText)) {
-      const target = parseInt(rawText, 10);
-      let current = 0;
-      const duration = 600;
-      const stepTime = Math.max(Math.floor(duration / target), 40);
-
-      el.textContent = "0";
-      const timer = setInterval(() => {
-        current += 1;
-        el.textContent = current;
-        if (current >= target) {
-          clearInterval(timer);
-        }
-      }, stepTime);
-    }
-  });
 });
