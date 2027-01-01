@@ -11,7 +11,7 @@
 </head>
 <body>
 
-  <!-- BARRE DE NAVIGATION -->
+  <!-- 1. NAVBAR ÉPURÉE FAÇON KOWLOON + EMBLÈME FAÇON BP -->
   <nav class="navbar">
     <div class="nav-container">
       <a href="#" class="nav-brand">
@@ -20,89 +20,127 @@
       </a>
       <div class="nav-links">
         <a href="#about">حول إتري</a>
-        <a href="#events">البطولات</a>
-        <a href="#history">السجل والنتائج</a>
-        <a href="#links">الروابط</a>
+        <a href="#last-event">آخر نسخة</a>
+        <a href="#next-event">القادم</a>
+        <a href="#history">السجل</a>
+        <a href="https://discord.gg" target="_blank" class="nav-cta">تواصل معنا</a>
       </div>
     </div>
   </nav>
 
-  <!-- SECTION HERO (EMBLÈME AUTONOME FAÇON BP) -->
-  <header class="hero-section tsh-anim-main">
-    <div class="hero-container">
-      <div class="hero-text">
-        <div class="tsh-badge">CASABLANCA • SUPER SMASH BROS. ULTIMATE</div>
-        <h1>إتري • ITRI</h1>
-        <p class="hero-lead">
-          سلسلة بطولات وتجمعات ألعاب الفيديو التنافسية (LAN) بمدينة الدار البيضاء، المغرب.
-        </p>
-        <div class="hero-actions">
-          <a href="https://start.gg" target="_blank" class="btn-primary">المنصة الرسمية start.gg</a>
-          <a href="https://discord.gg" target="_blank" class="btn-secondary">سيرفر Discord</a>
+  <!-- 2. CARROUSEL HORIZONTAL EN HAUT + GRAND TITRE CENTRÉ (STYLE KOWLOON) -->
+  <header class="hero-kowloon tsh-anim-main">
+    <div class="carousel-wrapper">
+      <button class="carousel-arrow prev" id="carousel-prev" aria-label="السابق">›</button>
+      <div class="carousel-track" id="carousel-track">
+        <div class="carousel-slide">
+          <img src="placeholder.png" alt="إتري • ITRI #2 — عين السبع">
+        </div>
+        <div class="carousel-slide">
+          <img src="placeholder.png" alt="إتري • ITRI #1 — شارع الجذور">
+        </div>
+        <div class="carousel-slide">
+          <img src="placeholder.png" alt="إتري • ITRI — الدار البيضاء">
         </div>
       </div>
-      <div class="hero-emblem-wrap">
-        <img src="logo.svg" alt="شعار إتري ITRI" class="hero-emblem">
-      </div>
+      <button class="carousel-arrow next" id="carousel-next" aria-label="التالي">‹</button>
+    </div>
+
+    <div class="hero-slogan">
+      <h1>أحدث إتري هو أفضل إتري</h1>
+      <p>سلسلة بطولات وتجمعات ألعاب الفيديو التنافسية (LAN) بمدينة الدار البيضاء، المغرب</p>
     </div>
   </header>
 
-  <main class="page-wrapper">
+  <!-- 3. CONTENEUR CENTRAL MONO-COLONNE ÉPURÉ (STYLE KOWLOON) -->
+  <main class="kowloon-container">
 
-    <!-- PRÉSENTATION -->
-    <section class="clean-card" id="about">
-      <div class="section-label">ABOUT • تعريف</div>
-      <h2>ما هو إتري (ITRI)؟</h2>
-      <p>
-        <strong>إتري (ITRI)</strong> هو مشروع شخصي لتنظيم بطولات وتجمعات ألعاب الفيديو التنافسية (Offline / LAN) بمدينة الدار البيضاء، من تأسيس وإدارة <strong>أيوب تراب (TERRAB Ayoub)</strong>.
-      </p>
-      <p>
-        ننظم حالياً سلسلة بطولات <strong>Super Smash Bros. Ultimate</strong> بنظام الإقصاء المزدوج (Double Elimination) ومفتوحة للجميع.
-      </p>
-    </section>
-
-    <!-- DERNIÈRE ÉDITION & PROCHAINE ÉDITION -->
-    <section class="grid-2" id="events">
-      <div class="clean-card">
-        <div class="section-label">LAST TOURNAMENT • آخر نسخة</div>
-        <h3>إتري • ITRI #2</h3>
-        <ul class="meta-list">
-          <li><strong>التاريخ:</strong> <span dir="ltr">2026-12-27</span></li>
-          <li><strong>المكان:</strong> عين السبع، الدار البيضاء (Marché Addoha)</li>
-          <li><strong>البطل:</strong> <span class="highlight-blue">m12</span> • <strong>الوصيف:</strong> Po</li>
-        </ul>
-        <a href="https://youtube.com" target="_blank" class="text-link">مشاهدة تسجيلات المباريات (YouTube VODs) ←</a>
-      </div>
-
-      <div class="clean-card accent-card">
-        <div class="section-label blue">NEXT TOURNAMENT • النسخة القادمة</div>
-        <h3>إتري • ITRI #3</h3>
-        <ul class="meta-list">
-          <li><strong>التاريخ:</strong> قريباً (TBA)</li>
-          <li><strong>المكان:</strong> الدار البيضاء، المغرب</li>
-          <li><strong>النظام:</strong> Super Smash Bros. Ultimate — Double Elimination</li>
-        </ul>
-        <a href="https://discord.gg" target="_blank" class="text-link">تابع الإعلان الرسمي على Discord ←</a>
+    <!-- SECTION : À PROPOS -->
+    <section class="k-section" id="about">
+      <h2 class="k-section-title">ما هو إتري (ITRI)؟</h2>
+      <div class="k-card">
+        <p>
+          <strong>إتري (ITRI)</strong> هو مشروع شخصي لتنظيم بطولات وتجمعات ألعاب الفيديو التنافسية (Offline / LAN) بمدينة الدار البيضاء، من تأسيس وإدارة <strong>أيوب تراب (TERRAB Ayoub)</strong>.
+        </p>
+        <p>
+          ننظم حالياً سلسلة بطولات <strong>Super Smash Bros. Ultimate</strong> بنظام الإقصاء المزدوج (Double Elimination) ومفتوحة للجميع.
+        </p>
       </div>
     </section>
 
-    <!-- HISTORIQUE & INFOBOX LIQUIPEDIA -->
-    <div class="split-layout" id="history">
-
-      <!-- TABLEAU DES RÉSULTATS -->
-      <section class="clean-card main-col">
-        <div class="table-header-bar">
-          <div>
-            <div class="section-label">RESULTS • السجل</div>
-            <h2>النسخ والنتائج (Tournaments)</h2>
-          </div>
-          <div class="tsh-controls">
-            <button class="tsh-btn active" data-filter="all">الكل (2)</button>
-            <button class="tsh-btn" data-filter="free">0 MAD</button>
-            <button class="tsh-btn" data-filter="paid">10 MAD</button>
-          </div>
+    <!-- SECTION : DERNIÈRE ÉDITION (GRANDE CARTE AVEC IMAGE) -->
+    <section class="k-section" id="last-event">
+      <h2 class="k-section-title">آخر نسخة (Last Event)</h2>
+      <div class="k-card">
+        <div class="k-event-head">
+          <h3>إتري • ITRI #2</h3>
+          <p class="k-meta">
+            <span dir="ltr">2026-12-27</span> • عين السبع، الدار البيضاء (Marché Addoha) • البطل: <strong>m12</strong> • الوصيف: <strong>Po</strong>
+          </p>
         </div>
+        <div class="k-featured-media">
+          <img src="placeholder.png" alt="إتري • ITRI #2">
+        </div>
+        <div class="k-card-footer">
+          <a href="https://youtube.com" target="_blank" class="btn-pill-blue">مشاهدة المباريات (YouTube VODs)</a>
+        </div>
+      </div>
+    </section>
 
+    <!-- SECTION : PROCHAINE ÉDITION (CARTE HORIZONTALE AVEC VIGNETTE) -->
+    <section class="k-section" id="next-event">
+      <h2 class="k-section-title">النسخة القادمة (Next Event)</h2>
+      <div class="k-card k-horizontal-card">
+        <div class="k-h-info">
+          <div class="k-h-title-row">
+            <h3>إتري • ITRI #3</h3>
+            <span class="k-pill-outline">قريباً • TBA</span>
+          </div>
+          <ul class="k-info-list">
+            <li><strong>التاريخ:</strong> قريباً (TBA)</li>
+            <li><strong>المكان:</strong> الدار البيضاء، المغرب</li>
+            <li><strong>النظام:</strong> Super Smash Bros. Ultimate — Double Elimination</li>
+            <li><strong>الرسوم:</strong> <span dir="ltr">0 – 10 MAD</span></li>
+          </ul>
+          <a href="https://discord.gg" target="_blank" class="btn-pill-black">تابع الإعلان على Discord</a>
+        </div>
+        <div class="k-h-thumb">
+          <img src="placeholder.png" alt="إتري • ITRI #3">
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION : CHIFFRES CLÉS EN 3 COLONNES (EXACTEMENT COMME KOWLOON) -->
+    <section class="k-section">
+      <h2 class="k-section-title">إحصائيات السلسلة (Stats)</h2>
+      <div class="k-stats-grid">
+        <div class="k-stat-card">
+          <span class="k-stat-num">2</span>
+          <span class="k-stat-label">النسخ المنظمة</span>
+        </div>
+        <div class="k-stat-card">
+          <span class="k-stat-num">10</span>
+          <span class="k-stat-label">إجمالي المشاركين</span>
+        </div>
+        <div class="k-stat-card">
+          <span class="k-stat-num" dir="ltr">16 – 32</span>
+          <span class="k-stat-label">الطاقة الاستيعابية</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION : HISTORIQUE DES RÉSULTATS (TABLEAU TSH) -->
+    <section class="k-section" id="history">
+      <div class="k-bar-header">
+        <h2 class="k-section-title">سجل النسخ والنتائج (Results)</h2>
+        <div class="tsh-controls">
+          <button class="tsh-btn active" data-filter="all">الكل (2)</button>
+          <button class="tsh-btn" data-filter="free">0 MAD</button>
+          <button class="tsh-btn" data-filter="paid">10 MAD</button>
+        </div>
+      </div>
+
+      <div class="k-card k-table-card">
         <div class="table-responsive">
           <table>
             <thead>
@@ -138,63 +176,26 @@
             </tbody>
           </table>
         </div>
-      </section>
-
-      <!-- INFOBOX COMPACTE -->
-      <aside class="infobox">
-        <div class="infobox-header">إتري • ITRI</div>
-        <div class="infobox-logo">
-          <img src="logo.svg" alt="Logo ITRI">
-        </div>
-        <div class="infobox-subheader">معلومات عامة (Information)</div>
-        <table>
-          <tr>
-            <th>المنظم</th>
-            <td><strong>TERRAB Ayoub</strong></td>
-          </tr>
-          <tr>
-            <th>الموقع</th>
-            <td>الدار البيضاء، المغرب</td>
-          </tr>
-          <tr>
-            <th>اللعبة</th>
-            <td>Super Smash Bros. Ultimate</td>
-          </tr>
-          <tr>
-            <th>النوع</th>
-            <td>Offline / LAN</td>
-          </tr>
-          <tr>
-            <th>الولوج</th>
-            <td>مفتوح للجميع</td>
-          </tr>
-          <tr>
-            <th>الحجم</th>
-            <td><span dir="ltr">16 – 32</span> لاعب (<span dir="ltr">2–4 Setups</span>)</td>
-          </tr>
-          <tr>
-            <th>الرسوم</th>
-            <td dir="ltr">0 – 10 MAD</td>
-          </tr>
-        </table>
-      </aside>
-
-    </div>
+      </div>
+    </section>
 
   </main>
 
-  <!-- PIED DE PAGE -->
-  <footer class="footer" id="links">
+  <!-- 4. PIED DE PAGE ÉPURÉ FAÇON KOWLOON -->
+  <footer class="footer">
     <div class="footer-container">
-      <div class="footer-brand">
-        <img src="logo.svg" alt="ITRI">
-        <span>إتري • ITRI — الدار البيضاء، المغرب</span>
+      <div class="footer-top">
+        <div class="footer-links">
+          <a href="https://start.gg" target="_blank">start.gg</a>
+          <a href="https://discord.gg" target="_blank">Discord</a>
+          <a href="https://instagram.com" target="_blank">Instagram</a>
+          <a href="https://youtube.com" target="_blank">YouTube</a>
+        </div>
+        <a href="https://discord.gg" target="_blank" class="btn-pill-black">تواصل معنا</a>
       </div>
-      <div class="footer-links">
-        <a href="https://start.gg" target="_blank">start.gg</a>
-        <a href="https://discord.gg" target="_blank">Discord</a>
-        <a href="https://instagram.com" target="_blank">Instagram</a>
-        <a href="https://youtube.com" target="_blank">YouTube</a>
+      <div class="footer-bottom">
+        <img src="logo.svg" alt="ITRI" class="footer-emblem">
+        <span>© إتري • ITRI — تنظيم أيوب تراب (TERRAB Ayoub) • الدار البيضاء، المغرب</span>
       </div>
     </div>
   </footer>
