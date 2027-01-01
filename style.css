@@ -7,6 +7,7 @@
   --black: #0A0A0A;
   --blue: #0044FF;
   --blue-hover: #0033CC;
+  --hairline: #E5E7EB;
 
   --radius: 14px;
   --tsh-ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -31,7 +32,7 @@ body {
   line-height: 1.75;
 }
 
-h1, h2, h3, .nav-title, .k-stat-num, th, .tsh-btn, .btn-pill-blue, .btn-pill-black, .nav-cta {
+h1, h2, h3, .nav-title, .k-stat-num, th, .tsh-btn, .btn-pill-blue, .btn-pill-black, .nav-cta, .lang-btn, .yt-promo-badge {
   font-family: var(--font-ar), var(--font-en), sans-serif;
   font-weight: 700;
 }
@@ -40,24 +41,22 @@ a {
   color: var(--blue);
   text-decoration: none;
   font-weight: 700;
-  transition: color 0.2s ease, background-color 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, transform 0.25s var(--tsh-ease);
 }
 
-/* =========================================================
-   1. NAVBAR ÉPURÉE FAÇON KOWLOON + EMBLÈME FAÇON BP
-   ========================================================= */
+/* 1. NAVBAR ULTRA-FINE FAÇON KOWLOON + ANIMATION LOGO PROPRE */
 .navbar {
   position: sticky;
   top: 0;
   z-index: 100;
   background-color: var(--white);
-  border-bottom: 1.5px solid var(--black);
+  border-bottom: 1px solid var(--hairline);
 }
 
 .nav-container {
-  max-width: 1120px;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 12px 20px;
+  padding: 12px 24px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -73,18 +72,20 @@ a {
 }
 
 .nav-emblem {
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   display: block;
-  transition: transform 0.6s var(--tsh-ease);
+  transition: transform 0.35s var(--tsh-ease), filter 0.35s var(--tsh-ease);
 }
 
 .nav-brand:hover .nav-emblem {
-  transform: rotate(45deg);
+  transform: scale(1.08);
+  filter: drop-shadow(0 2px 8px rgba(0, 68, 255, 0.28));
 }
 
 .nav-title {
-  font-size: 1.3rem;
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
 }
 
 .nav-dot {
@@ -94,37 +95,114 @@ a {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 24px;
 }
 
 .nav-links a {
   color: var(--black);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
 }
 
 .nav-links a:hover {
   color: var(--blue);
 }
 
-.nav-links .nav-cta {
-  background-color: var(--black);
-  color: var(--white);
-  padding: 8px 18px;
-  border-radius: 999px;
-  font-size: 0.88rem;
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-.nav-links .nav-cta:hover {
+.lang-switcher {
+  display: inline-flex;
+  border: 1px solid var(--black);
+  border-radius: 999px;
+  overflow: hidden;
+  direction: ltr;
+}
+
+.lang-btn {
+  font-family: var(--font-en), sans-serif;
+  font-weight: 800;
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  border: 0;
+  background-color: var(--white);
+  color: var(--black);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.lang-btn:hover {
+  color: var(--blue);
+}
+
+.lang-btn.active {
   background-color: var(--blue);
   color: var(--white);
 }
 
-/* =========================================================
-   2. CARROUSEL HORIZONTAL + SLOGAN CENTRÉ (STYLE KOWLOON)
-   ========================================================= */
+.nav-cta {
+  background-color: var(--black);
+  color: var(--white);
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  white-space: nowrap;
+}
+
+.nav-cta:hover {
+  background-color: var(--blue);
+  color: var(--white);
+}
+
+/* 2. PROMO YOUTUBE TRILINGUE + CARROUSEL 1920x1080 (16:9) */
 .hero-kowloon {
-  padding: 24px 0 44px 0;
+  padding: 36px 0 48px 0;
   background-color: var(--white);
+}
+
+.yt-promo-header {
+  text-align: center;
+  max-width: 820px;
+  margin: 0 auto 28px auto;
+  padding: 0 20px;
+}
+
+.yt-promo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px;
+  border: 1.5px solid var(--black);
+  border-radius: 999px;
+  color: var(--black);
+  font-size: 0.9rem;
+  margin-bottom: 14px;
+}
+
+.yt-promo-badge:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.yt-icon {
+  height: 18px;
+  width: auto;
+  display: block;
+}
+
+.yt-promo-header h1 {
+  font-size: clamp(2.1rem, 5vw, 3.2rem);
+  margin: 0 0 8px 0;
+  color: var(--black);
+  line-height: 1.2;
+}
+
+.yt-promo-header p {
+  font-size: 1.05rem;
+  margin: 0;
+  color: var(--black);
 }
 
 .carousel-wrapper {
@@ -148,13 +226,19 @@ a {
 }
 
 .carousel-slide {
-  flex: 0 0 68%;
+  flex: 0 0 54%;
   scroll-snap-align: center;
   border-radius: var(--radius);
   overflow: hidden;
   border: 1.5px solid var(--black);
-  background-color: var(--white);
+  background-color: var(--black);
   aspect-ratio: 16 / 9;
+  display: block;
+}
+
+.carousel-slide:hover {
+  border-color: var(--blue);
+  transform: translateY(-2px);
 }
 
 .carousel-slide img {
@@ -169,8 +253,8 @@ a {
   top: 50%;
   transform: translateY(-50%);
   z-index: 10;
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   border: 1.5px solid var(--black);
   background-color: var(--white);
@@ -190,37 +274,28 @@ a {
   color: var(--white);
 }
 
-.carousel-arrow.prev {
-  right: 32px;
-}
+[dir="rtl"] .carousel-arrow.prev { right: 32px; }
+[dir="rtl"] .carousel-arrow.next { left: 32px; }
+[dir="ltr"] .carousel-arrow.prev { left: 32px; transform: translateY(-50%) scaleX(-1); }
+[dir="ltr"] .carousel-arrow.next { right: 32px; transform: translateY(-50%) scaleX(-1); }
 
-.carousel-arrow.next {
-  left: 32px;
-}
-
-.hero-slogan {
+.yt-promo-cta {
   text-align: center;
-  max-width: 820px;
-  margin: 36px auto 0 auto;
-  padding: 0 20px;
+  margin-top: 24px;
 }
 
-.hero-slogan h1 {
-  font-size: clamp(2rem, 5vw, 3.2rem);
-  margin: 0 0 10px 0;
-  color: var(--black);
-  line-height: 1.25;
+.yt-promo-cta .btn-pill-black {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.hero-slogan p {
-  font-size: 1.05rem;
-  margin: 0;
-  color: var(--black);
+.btn-yt-icon {
+  height: 16px;
+  width: auto;
+  display: block;
 }
-
-/* =========================================================
-   3. CONTENEUR CENTRAL MONO-COLONNE (EXACTEMENT KOWLOON)
-   ========================================================= */
+/* 3. CONTENEUR CENTRAL MONO-COLONNE (KOWLOON) */
 .kowloon-container {
   max-width: 840px;
   width: 100%;
@@ -268,7 +343,7 @@ a {
 
 .k-featured-media {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 21 / 9;
   border-radius: 10px;
   overflow: hidden;
   border: 1.5px solid var(--black);
@@ -310,7 +385,7 @@ a {
   color: var(--white);
 }
 
-/* PROCHAINE ÉDITION (CARTE HORIZONTALE FAÇON KOWLOON) */
+/* PROCHAINE ÉDITION */
 .k-horizontal-card {
   display: flex;
   justify-content: space-between;
@@ -371,7 +446,7 @@ a {
   display: block;
 }
 
-/* STATISTIQUES EN 3 COLONNES (EXACTEMENT KOWLOON) */
+/* STATISTIQUES EN 3 COLONNES */
 .k-stats-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -400,7 +475,7 @@ a {
   color: var(--black);
 }
 
-/* TABLEAU DES RÉSULTATS (TSH) */
+/* TABLEAU DES RÉSULTATS + MINI-BANNIÈRE */
 .k-bar-header {
   display: flex;
   flex-wrap: wrap;
@@ -459,11 +534,13 @@ table {
   font-size: 0.94rem;
 }
 
+[dir="rtl"] th, [dir="rtl"] td { text-align: right; }
+[dir="ltr"] th, [dir="ltr"] td { text-align: left; }
+
 th {
   background-color: var(--black);
   color: var(--white);
   padding: 12px 14px;
-  text-align: right;
   white-space: nowrap;
 }
 
@@ -478,16 +555,29 @@ tbody tr:last-child td {
   border-bottom: 0;
 }
 
+.table-event-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.table-banner-mini {
+  width: 64px;
+  height: 28px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid var(--black);
+  flex-shrink: 0;
+}
+
 td.winner {
   color: var(--blue);
   font-weight: 700;
 }
 
-/* =========================================================
-   4. PIED DE PAGE ÉPURÉ FAÇON KOWLOON
-   ========================================================= */
+/* 4. PIED DE PAGE ÉPURÉ */
 .footer {
-  border-top: 1.5px solid var(--black);
+  border-top: 1px solid var(--hairline);
   background-color: var(--white);
   padding: 32px 20px;
 }
@@ -534,11 +624,14 @@ td.winner {
 .footer-emblem {
   width: 26px;
   height: 26px;
+  transition: transform 0.35s var(--tsh-ease);
 }
 
-/* =========================================================
-   5. ANIMATIONS OVERLAYS TSH
-   ========================================================= */
+.footer-bottom:hover .footer-emblem {
+  transform: scale(1.08);
+}
+
+/* 5. ANIMATIONS OVERLAYS TSH */
 @keyframes tshWipeIn {
   0% { opacity: 0; transform: translateY(14px); }
   100% { opacity: 1; transform: translateY(0); }
@@ -556,53 +649,44 @@ td.winner {
   animation: tshWipeIn 0.4s var(--tsh-ease) forwards;
 }
 
-/* =========================================================
-   6. RESPONSIVE (TABLETTE & MOBILE)
-   ========================================================= */
-@media (max-width: 768px) {
+/* 6. RESPONSIVE (TABLETTE & MOBILE) */
+@media (max-width: 820px) {
   .nav-container {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px 16px;
   }
-
-.nav-links {
-width: 100%;
-justify-content: space-between;
-gap: 10px;
-border-top: 1px solid var(--black);
-padding-top: 8px;
-}
-.nav-links .nav-cta {
-padding: 5px 12px;
-font-size: 0.82rem;
-}
-.carousel-slide {
-flex: 0 0 88%;
-}
-.carousel-arrow {
-width: 34px;
-height: 34px;
-font-size: 1.2rem;
-}
-.carousel-arrow.prev {
-right: 24px;
-}
-.carousel-arrow.next {
-left: 24px;
-}
-.k-card {
-padding: 20px 16px;
-}
-.k-horizontal-card {
-flex-direction: column-reverse;
-align-items: stretch;
-}
-.k-h-thumb {
-flex: none;
-width: 100%;
-}
-.k-stats-grid {
-grid-template-columns: 1fr;
-}
+  .nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+    border-top: 1px solid var(--hairline);
+    padding-top: 8px;
+  }
+  .carousel-slide {
+    flex: 0 0 86%;
+  }
+  .carousel-arrow {
+    width: 34px;
+    height: 34px;
+    font-size: 1.2rem;
+  }
+  [dir="rtl"] .carousel-arrow.prev, [dir="ltr"] .carousel-arrow.prev { right: 24px; left: auto; }
+  [dir="rtl"] .carousel-arrow.next, [dir="ltr"] .carousel-arrow.next { left: 24px; right: auto; }
+  [dir="ltr"] .carousel-arrow.prev { left: 24px; right: auto; }
+  [dir="ltr"] .carousel-arrow.next { right: 24px; left: auto; }
+  .k-card {
+    padding: 20px 16px;
+  }
+  .k-horizontal-card {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .k-h-thumb {
+    flex: none;
+    width: 100%;
+  }
+  .k-stats-grid {
+    grid-template-columns: 1fr;
+  }
 }
