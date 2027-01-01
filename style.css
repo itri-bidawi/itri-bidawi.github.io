@@ -223,7 +223,7 @@ a:hover {
 }
 
 /* =========================================================
-   2. PROMO YOUTUBE + BOUTON EN CONTOUR CENTRÉ + CARROUSEL FLOUTÉ COMPACT
+   2. UNIQUE PROMO YOUTUBE + BOUTON EN CONTOUR CENTRÉ + CARROUSEL FLOUTÉ
    ========================================================= */
 .hero-kowloon {
   padding: 36px 0 52px 0;
@@ -268,7 +268,6 @@ a:hover {
   color: var(--black);
 }
 
-/* Bouton YouTube en contour centré juste au-dessus des miniatures */
 .yt-promo-badge {
   display: inline-flex;
   align-items: center;
@@ -300,7 +299,6 @@ a:hover {
   display: block;
 }
 
-/* Carrousel compact (ne prend pas toute la largeur) avec flou latéral */
 .carousel-wrapper {
   position: relative;
   max-width: 780px;
@@ -339,7 +337,6 @@ a:hover {
   transition: filter 0.35s var(--tsh-ease), transform 0.35s var(--tsh-ease), border-color 0.25s ease;
 }
 
-/* La miniature au centre ou survolée devient parfaitement nette et mise en valeur */
 .carousel-slide.is-center,
 .carousel-slide:hover {
   filter: blur(0) opacity(1);
@@ -354,7 +351,6 @@ a:hover {
   display: block;
 }
 
-/* Flèches parfaitement centrées et orientées dans le bon sens */
 .carousel-arrow {
   position: absolute;
   top: 50%;
