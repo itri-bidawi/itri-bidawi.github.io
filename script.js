@@ -123,7 +123,6 @@ const translations = {
     footer_copy: "© إتري • ITRI — Organized by Ayoub TERRAB • Casablanca, Morocco"
   }
 };
-
 document.addEventListener("DOMContentLoaded", () => {
   // 1. Gestion Trilingue (AR / FR / EN)
   const langButtons = document.querySelectorAll(".lang-btn");
@@ -153,7 +152,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 2. Carrousel horizontal des miniatures 1920x1080 (RTL & LTR)
+  // 2. Carrousel horizontal des miniatures 640x480 (RTL & LTR)
   const track = document.getElementById("carousel-track");
   const prevBtn = document.getElementById("carousel-prev");
   const nextBtn = document.getElementById("carousel-next");
