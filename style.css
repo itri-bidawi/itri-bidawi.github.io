@@ -1,6 +1,7 @@
 :root {
   --font-ar: 'Readex Pro', sans-serif;
-  --font-en: 'Barlow Condensed', sans-serif;
+  --font-tsh-body: 'Roboto', sans-serif;
+  --font-tsh-display: 'Roboto Condensed', sans-serif;
 
   /* PALETTE STRICTEMENT UNIFORME : BLANC, NOIR, BLEU MARQUE + VARIANTE SURVOL */
   --white: #FFFFFF;
@@ -24,7 +25,7 @@ html, body {
   scroll-behavior: smooth;
 }
 
-/* Typographie dédiée : Readex Pro pour l'arabe, Barlow Condensed pour FR et EN */
+/* Typographie dédiée : Readex Pro pour l'arabe, Roboto / Roboto Condensed façon TSH pour FR et EN */
 html[lang="ar"] body {
   font-family: var(--font-ar), sans-serif;
   line-height: 1.75;
@@ -32,9 +33,9 @@ html[lang="ar"] body {
 
 html[lang="fr"] body,
 html[lang="en"] body {
-  font-family: var(--font-en), sans-serif;
-  font-size: 1.08rem;
-  line-height: 1.55;
+  font-family: var(--font-tsh-body), sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
 body {
@@ -47,12 +48,35 @@ h1, h2, h3, .nav-title, .k-stat-num, th, .tsh-btn, .btn-pill-black, .nav-cta, .l
   font-weight: 700;
 }
 
+html[lang="fr"] h1,
+html[lang="en"] h1,
+html[lang="fr"] h2,
+html[lang="en"] h2,
+html[lang="fr"] h3,
+html[lang="en"] h3,
+html[lang="fr"] .nav-title,
+html[lang="en"] .nav-title,
+html[lang="fr"] .k-stat-num,
+html[lang="en"] .k-stat-num,
+html[lang="fr"] th,
+html[lang="en"] th,
+html[lang="fr"] .tsh-btn,
+html[lang="en"] .tsh-btn,
+html[lang="fr"] .btn-pill-black,
+html[lang="en"] .btn-pill-black,
+html[lang="fr"] .nav-cta,
+html[lang="en"] .nav-cta {
+  font-family: var(--font-tsh-display), sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
 html[lang="fr"] .nav-title,
 html[lang="en"] .nav-title {
-  font-weight: 800;
   font-size: 1.45rem;
   letter-spacing: 0.04em;
 }
+
 
 a {
   color: var(--black);
