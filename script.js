@@ -1,5 +1,25 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Animation séquentielle des lignes du tableau (Stagger façon TSH)
+  // 1. Carrousel horizontal façon Kowloon
+  const track = document.getElementById("carousel-track");
+  const prevBtn = document.getElementById("carousel-prev");
+  const nextBtn = document.getElementById("carousel-next");
+
+  if (track && prevBtn && nextBtn) {
+    const getScrollStep = () => {
+      const slide = track.querySelector(".carousel-slide");
+      return slide ? slide.offsetWidth + 16 : 300;
+    };
+
+    prevBtn.addEventListener("click", () => {
+      track.scrollBy({ left: getScrollStep(), behavior: "smooth" });
+    });
+
+    nextBtn.addEventListener("click", () => {
+      track.scrollBy({ left: -getScrollStep(), behavior: "smooth" });
+    });
+  }
+
+  // 2. Animation séquentielle des lignes du tableau (Stagger façon TSH)
   const rows = Array.from(document.querySelectorAll(".tsh-row"));
   const filterButtons = document.querySelectorAll(".tsh-btn");
 
@@ -14,7 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   animateRows(rows);
 
-  // 2. Filtrage dynamique des tournois (Tous / 0 MAD / 10 MAD)
+  // 3. Filtrage dynamique des tournois
   filterButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       filterButtons.forEach((b) => b.classList.remove("active"));
@@ -38,15 +58,23 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 3. Apparition et rotation géométrique d'un pétale (45°) sur l'emblème principal
-  const heroEmblem = document.querySelector(".hero-emblem");
-  if (heroEmblem) {
-    heroEmblem.style.transform = "rotate(-45deg) scale(0.92)";
-    heroEmblem.style.opacity = "0";
-    requestAnimationFrame(() => {
-      heroEmblem.style.transition = "transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease";
-      heroEmblem.style.transform = "rotate(0deg) scale(1)";
-      heroEmblem.style.opacity = "1";
-    });
-  }
+  // 4. Compteur numérique animé TSH sur les statistiques (.k-stat-num)
+  const statNumbers = document.querySelectorAll(".k-stat-num");
+  statNumbers.forEach((el) => {
+    const rawText = el.textContent.trim();
+    if (/^\d+$/.test(rawText)) {
+      const target = parseInt(rawText, 10);
+      let current = 0;
+      const stepTime = Math.max(Math.floor(600 / target), 45);
+
+      el.textContent = "0";
+      const timer = setInterval(() => {
+        current += 1;
+        el.textContent = current;
+        if (current >= target) {
+          clearInterval(timer);
+        }
+      }, stepTime);
+    }
+  });
 });
