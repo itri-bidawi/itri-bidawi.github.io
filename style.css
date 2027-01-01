@@ -156,7 +156,7 @@ a {
   color: var(--white);
 }
 
-/* 2. PROMO YOUTUBE TRILINGUE + CARROUSEL 1920x1080 (16:9) */
+/* 2. PROMO YOUTUBE TRILINGUE + CARROUSEL STANDARD 640x480 (4:3) */
 .hero-kowloon {
   padding: 36px 0 48px 0;
   background-color: var(--white);
@@ -226,13 +226,14 @@ a {
 }
 
 .carousel-slide {
-  flex: 0 0 54%;
+  flex: 0 0 46%;
+  max-width: 640px;
   scroll-snap-align: center;
   border-radius: var(--radius);
   overflow: hidden;
   border: 1.5px solid var(--black);
   background-color: var(--black);
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 4 / 3;
   display: block;
 }
 
@@ -432,8 +433,8 @@ a {
 }
 
 .k-h-thumb {
-  flex: 0 0 240px;
-  aspect-ratio: 16 / 9;
+  flex: 0 0 260px;
+  aspect-ratio: 2 / 1;
   border-radius: 10px;
   overflow: hidden;
   border: 1.5px solid var(--black);
