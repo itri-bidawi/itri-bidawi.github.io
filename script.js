@@ -124,7 +124,29 @@ const translations = {
   }
 };
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Gestion Trilingue (AR / FR / EN)
+  // 1. Menu mobile & mise en évidence de la section sélectionnée
+  const menuToggle = document.getElementById("menu-toggle");
+  const navMenu = document.getElementById("nav-menu");
+  const navLinks = document.querySelectorAll(".nav-link");
+
+  if (menuToggle && navMenu) {
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navMenu.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+  }
+
+  navLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      navLinks.forEach((l) => l.classList.remove("active"));
+      link.classList.add("active");
+      if (navMenu) {
+        navMenu.classList.remove("open");
+      }
+    });
+  });
+
+  // 2. Gestion Trilingue (AR / FR / EN)
   const langButtons = document.querySelectorAll(".lang-btn");
 
   function setLanguage(lang) {
@@ -152,29 +174,27 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 2. Carrousel horizontal des miniatures 640x480 (RTL & LTR)
+  // 3. Carrousel horizontal (Flèche gauche = défile vers la gauche, Flèche droite = vers la droite)
   const track = document.getElementById("carousel-track");
-  const prevBtn = document.getElementById("carousel-prev");
-  const nextBtn = document.getElementById("carousel-next");
+  const leftBtn = document.getElementById("carousel-left");
+  const rightBtn = document.getElementById("carousel-right");
 
-  if (track && prevBtn && nextBtn) {
+  if (track && leftBtn && rightBtn) {
     const getScrollStep = () => {
       const slide = track.querySelector(".carousel-slide");
-      return slide ? slide.offsetWidth + 16 : 300;
+      return slide ? slide.offsetWidth + 16 : 336;
     };
 
-    prevBtn.addEventListener("click", () => {
-      const isRtl = document.documentElement.dir === "rtl";
-      track.scrollBy({ left: isRtl ? getScrollStep() : -getScrollStep(), behavior: "smooth" });
+    leftBtn.addEventListener("click", () => {
+      track.scrollBy({ left: -getScrollStep(), behavior: "smooth" });
     });
 
-    nextBtn.addEventListener("click", () => {
-      const isRtl = document.documentElement.dir === "rtl";
-      track.scrollBy({ left: isRtl ? -getScrollStep() : getScrollStep(), behavior: "smooth" });
+    rightBtn.addEventListener("click", () => {
+      track.scrollBy({ left: getScrollStep(), behavior: "smooth" });
     });
   }
 
-  // 3. Animation séquentielle des lignes du tableau (Stagger façon TSH)
+  // 4. Animation séquentielle des lignes du tableau (Stagger façon TSH)
   const rows = Array.from(document.querySelectorAll(".tsh-row"));
   const filterButtons = document.querySelectorAll(".tsh-btn");
 
@@ -189,7 +209,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   animateRows(rows);
 
-  // 4. Filtrage dynamique des tournois
+  // 5. Filtrage dynamique des tournois
   filterButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       filterButtons.forEach((b) => b.classList.remove("active"));
@@ -213,7 +233,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 5. Compteur numérique animé TSH sur les statistiques
+  // 6. Compteur numérique animé TSH sur les statistiques
   const statNumbers = document.querySelectorAll(".k-stat-num");
   statNumbers.forEach((el) => {
     const rawText = el.textContent.trim();
