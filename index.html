@@ -12,7 +12,7 @@
 </head>
 <body>
 
-  <!-- 1. NAVBAR FINE FAÇON KOWLOON + SÉLECTEUR TRILINGUE -->
+  <!-- 1. NAVBAR FINE + MENU RESPONSIVE + LOGO NOIR PUIS BLEU AU SURVOL -->
   <nav class="navbar">
     <div class="nav-container">
       <a href="#" class="nav-brand">
@@ -20,25 +20,33 @@
         <span class="nav-title">إتري <span class="nav-dot">•</span> ITRI</span>
       </a>
 
-      <div class="nav-links">
-        <a href="#about" data-i18n="nav_about">حول إتري</a>
-        <a href="#last-event" data-i18n="nav_last">آخر نسخة</a>
-        <a href="#next-event" data-i18n="nav_next">القادم</a>
-        <a href="#history" data-i18n="nav_history">السجل</a>
-      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
 
-      <div class="nav-actions">
-        <div class="lang-switcher" role="group" aria-label="Language">
-          <button class="lang-btn active" data-lang="ar">AR</button>
-          <button class="lang-btn" data-lang="fr">FR</button>
-          <button class="lang-btn" data-lang="en">EN</button>
+      <div class="nav-menu" id="nav-menu">
+        <div class="nav-links">
+          <a href="#about" class="nav-link" data-i18n="nav_about">حول إتري</a>
+          <a href="#last-event" class="nav-link" data-i18n="nav_last">آخر نسخة</a>
+          <a href="#next-event" class="nav-link" data-i18n="nav_next">القادم</a>
+          <a href="#history" class="nav-link" data-i18n="nav_history">السجل</a>
         </div>
-        <a href="https://discord.gg" target="_blank" class="nav-cta" data-i18n="nav_contact">تواصل معنا</a>
+
+        <div class="nav-actions">
+          <div class="lang-switcher" role="group" aria-label="Language">
+            <button class="lang-btn active" data-lang="ar">AR</button>
+            <button class="lang-btn" data-lang="fr">FR</button>
+            <button class="lang-btn" data-lang="en">EN</button>
+          </div>
+          <a href="https://discord.gg" target="_blank" class="nav-cta" data-i18n="nav_contact">تواصل معنا</a>
+        </div>
       </div>
     </div>
   </nav>
 
-  <!-- 2. PROMOTION CHAÎNE YOUTUBE + CARROUSEL STANDARD 640x480 -->
+  <!-- 2. PROMOTION CHAÎNE YOUTUBE + LOGO CENTRAL + CARROUSEL COMPACT 640x480 -->
   <header class="hero-kowloon tsh-anim-main">
     
     <div class="yt-promo-header">
@@ -46,12 +54,17 @@
         <img src="yt_icon_red_digital.png" alt="YouTube" class="yt-icon">
         <span data-i18n="yt_channel">قناة إتري على يوتيوب</span>
       </a>
+
+      <div class="yt-center-emblem-wrap">
+        <img src="logo.svg" alt="إتري • ITRI" class="yt-center-emblem">
+      </div>
+
       <h1 data-i18n="yt_headline">تسجيلات المباريات متوفرة الآن</h1>
       <p data-i18n="yt_sub">شاهد جميع مواجهات بطولات إتري بجودة عالية على قناتنا الرسمية</p>
     </div>
 
     <div class="carousel-wrapper">
-      <button class="carousel-arrow prev" id="carousel-prev" aria-label="Previous">›</button>
+      <button class="carousel-arrow left" id="carousel-left" aria-label="Gauche">‹</button>
       <div class="carousel-track" id="carousel-track">
 
         <!-- ITRI #2 -->
@@ -109,7 +122,7 @@
         </a>
 
       </div>
-      <button class="carousel-arrow next" id="carousel-next" aria-label="Next">‹</button>
+      <button class="carousel-arrow right" id="carousel-right" aria-label="Droite">›</button>
     </div>
 
     <div class="yt-promo-cta">
@@ -150,7 +163,7 @@
           <img src="itri-2-banner.png" alt="إتري • ITRI #2">
         </div>
         <div class="k-card-footer">
-          <a href="https://youtube.com" target="_blank" class="btn-pill-blue" data-i18n="last_btn">مشاهدة المباريات على يوتيوب</a>
+          <a href="https://youtube.com" target="_blank" class="btn-pill-black" data-i18n="last_btn">مشاهدة المباريات على يوتيوب</a>
         </div>
       </div>
     </section>
@@ -226,7 +239,7 @@
               <tr class="tsh-row" data-type="paid">
                 <td>
                   <div class="table-event-cell">
-                    <img src="itri-2-banner.png" alt="ITRI #2" class="table-banner-mini">
+                    <img src="itri-1-banner.png" alt="ITRI #2" class="table-banner-mini">
                     <strong>إتري • ITRI #2</strong>
                   </div>
                 </td>
